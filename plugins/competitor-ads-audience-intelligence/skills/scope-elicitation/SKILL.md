@@ -208,14 +208,14 @@ This makes "what was actually delivered" inspectable by anyone reviewing the dec
 
 | File | Purpose | Read by |
 |---|---|---|
-| `scope.json` | The full resolved scope, including `ask_decisions` audit | `somin-brand-deck`, `deck-qa-brand`, the deck builder |
+| `scope.json` | The full resolved scope, including `ask_decisions` audit | `somin-brand-deck` (including its Step 13 QA) |
 
 ## Common failure modes
 
 - **Asking when the prompt already answered** — re-read the prompt before asking. "build a Defender deck across UK/JP/US with Cars Influencers panels" answers markets AND influencer panel; ask nothing.
 - **Asking for IDs** — never. Workspace names, brand names, panel names. The skill itself resolves IDs from names via `workspaces-list` / the engagement registry.
 - **Filling defaults silently without recording them** — every defaulted field has `source: "default"` in `ask_decisions`. The audit trail must show what was defaulted, not just what was asked.
-- **Reduced scope without an audit entry** — if `run_wireframes: false`, the audit-trail slide must say so. A reduced-scope deck whose audit-trail slide doesn't acknowledge the reduction fails `deck-qa-brand`/`deck-qa-agency` C13.
+- **Reduced scope without an audit entry** — if `run_wireframes: false`, the audit-trail slide must say so. A reduced-scope deck whose audit-trail slide doesn't acknowledge the reduction fails the deck's QA completeness check.
 - **Asking more than three questions in one batch** — three is the ceiling. If more than three dimensions are ambiguous, prioritise: markets → influencer panel → wireframes. Re-run elicitation later if needed.
 - **Re-eliciting on every adaptation** — if the user adapts a prior engagement to a new quarter, only the time + publish window change. Read the prior `scope.json`, update the windows, do not re-ask everything.
 

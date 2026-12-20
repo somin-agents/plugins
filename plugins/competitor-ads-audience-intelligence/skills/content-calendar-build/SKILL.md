@@ -33,25 +33,11 @@ Turn N SOMIN Moments into a dated publishing matrix. The math is mechanical: giv
    # Call SOMIN:moments-list via the MCP tool, save IDs to moments.json
    ```
 
-3. **Run the solver:**
-   ```bash
-   python scripts/calendar_solver.py \
-     --moments moments.json \
-     --cadence 3 \
-     --weeks 13 \
-     --start-date 2026-08-03 \
-     --pillar-weights pillar_weights.json \
-     --cultural-anchors cultural.json \
-     --lead-day tuesday \
-     > calendar.json
-   ```
+3. **Allocate the slots.** Lay out `weeks × cadence` dated slots from the start date on the chosen publish days. Give each pillar a contiguous block of weeks in proportion to its weight (for example 60/25/15), then rebalance to within ±1 post of each target. Cultural anchors win the slot on their date. Put the strongest insight statement of each week on the lead day. Fill every slot with a moment trigger from that pillar, using each trigger once. Do the arithmetic with code, not by hand, and save the result as `calendar.json`.
 
 4. **Validate the matrix.** Every slot must reference a moment_id. Pillar split should be within ±1 post of target. Lead posts (Tuesdays) get the strongest insight statements.
 
-5. **Generate the human-readable view** if requested:
-   ```bash
-   python scripts/calendar_render.py calendar.json --format md > calendar.md
-   ```
+5. **Human-readable view** if requested: a week-by-week table (date, pillar, trigger, funnel stage, hook) written from `calendar.json`.
 
 ## Output schema
 

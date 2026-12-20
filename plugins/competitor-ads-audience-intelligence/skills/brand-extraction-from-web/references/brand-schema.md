@@ -1,6 +1,6 @@
 # brand.json — Output Schema
 
-Read this when you need to understand or debug the brand JSON produced by `assemble_brand_json.py`. Downstream skills (somin-brand-deck, content-brief-brand, frontend-design) consume this exact shape.
+Read this when you need to understand or debug the brand JSON assembled in step 5 of SKILL.md. Downstream skills (somin-brand-deck, content-brief-brand, frontend-design) consume this exact shape.
 
 ## Top-level fields
 

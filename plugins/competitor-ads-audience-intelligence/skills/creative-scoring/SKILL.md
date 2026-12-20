@@ -1,6 +1,6 @@
 ---
 name: creative-scoring
-description: "Score finished marketing creatives (real images only, never schematics) for predicted clickability on SOMIN and flag the strong ones in a deck. The shared scoring step for somin-brand-deck and somin-strategy-and-tactical-insights, also usable on its own. Uploads each creative (image plus caption) with posts-upload, polls posts-search over a long horizon until the asynchronous per-asset scoring lands, reads the three-way clickability class, and flags a creative Top performer potential only when it is BOTH predicted ABOVE_AVERAGE and at or above 0.80 confidence. Two placement modes - GRID badges Creative-Library appendix tiles and adds an explanation slide plus a leaderboard via scripts/score_annotate.py; INLINE emits per-render scores for a builder to badge composited renders. Skips the summary slide and all badges when nothing qualifies. A pre-launch prediction, not measured results."
+description: "Score finished marketing creatives (real images only, never schematics) for predicted clickability on SOMIN and flag the strong ones in a deck. The shared scoring step for somin-brand-deck and somin-strategy-and-tactical-insights, also usable on its own. Uploads each creative (image plus caption) with posts-upload, polls posts-search over a long horizon until the asynchronous per-asset scoring lands, reads the three-way clickability class, and flags a creative Top performer potential only when it is BOTH predicted ABOVE_AVERAGE and at or above 0.80 confidence. Two placement modes - GRID badges Creative-Library appendix tiles and adds an explanation slide plus a leaderboard; INLINE emits per-render scores for a builder to badge composited renders. Skips the summary slide and all badges when nothing qualifies. A pre-launch prediction, not measured results."
 ---
 
 # Creative Scoring — SOMIN clickability
@@ -81,21 +81,11 @@ Use this **only** when the upload → poll path cannot be run at all (no `posts-
 
 ### GRID placement (Creative-Library appendix → brand / agency decks)
 
-```
-python3 <creative-scoring>/scripts/score_annotate.py \
-  --deck <assembled-deck-with-library.pptx> \
-  --scores scores_all.json \
-  --renders-dir <dir of key.png renders> \
-  --brand brand_tokens.json \
-  --out <deck>_scored.pptx \
-  --threshold 0.80 --platform Instagram --audience "<audience>"
-```
-
-It badges every qualifying tile (highlight frame + `★ NN%` badge, caption recoloured) and inserts, **right after the Creative-Library cover**, a **"Predicted performance"** explanation slide (what the score measures, the three classes, the both-halves 0.80 rule, the *prediction not measurement* caveat) and a **"Top performer potential"** leaderboard (ranked thumbnails + scores + the headline pattern). It renumbers body footers and mirrors the wordmark/footer from a reference body slide. **Skip rule is built in:** with zero qualifiers it makes no changes and exits. Pass `brand_tokens.json` (`paper`/`ink`/`accent`/`grey`/`soft` + `font_head`/`font_body` + `name`), hex **without** `#`.
+Badge every qualifying tile (highlight frame + `★ NN%` badge, caption recoloured) and insert, **right after the Creative-Library cover**, a **"Predicted performance"** explanation slide (what the score measures, the three classes, the both-halves 0.80 rule, the *prediction not measurement* caveat) and a **"Top performer potential"** leaderboard (ranked thumbnails + scores + the headline pattern). Keep the deck's footers, numbering and wordmark consistent. **Skip rule:** with zero qualifiers, make no changes. Use the brand tokens (`paper`/`ink`/`accent`/`grey`/`soft`, `font_head`/`font_body`, `name`) for the badges and slides.
 
 ### INLINE placement (composited renders → creator / influencer decks)
 
-No grid to badge — `score_annotate.py` does **not** apply. Emit `creative_scores.json` (`{key, creator, predicted_class, above_avg, hook, top_performer}`) for the deck **builder**, which then:
+No grid to badge. Emit `creative_scores.json` (`{key, creator, predicted_class, above_avg, hook, top_performer}`) for the deck **builder**, which then:
 - overlays a `★ NN%` badge (single accent) on each qualifying render where it composites it;
 - **if ≥1 render qualifies**, adds one **"Predicted creative performance"** summary slide — ranked list (creator · hook · score thumbnail), a one-line legend, and the caveat;
 - **omits that slide and all badges when nothing qualifies**.

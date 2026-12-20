@@ -2,7 +2,7 @@
 
 The BRIEFING variant: posture is **rigour + audience**. Slide count ~38 including section dividers (31 content slides), flexing with influencer presence and interval per the adaptive-sizing rules at the foot of this file. Structural choices that distinguish the briefing from a generic deck are tagged **[BRIEFING]**.
 
-Read this when assembling via `scripts/build_deck.js`. **The builder is brand-agnostic and data-driven** — it reads `brand.json` (identity + palette: `brand.colors.*`, pillar/verdict colours `brand.category_colors.*`), `scope.json`, and the analysis JSONs from the working directory and hardcodes no client; bespoke copy is data-derived with an optional `brand.narrative` override. The exact inputs and override keys are in `references/data-contract.md`, with a complete worked example in `references/example-example/` + `scripts/build_deck.example-example.js`. (The palette shorthand in the constants list below maps to those `brand.colors.*` keys.) For the agency PITCH structure (~16–20 slides, big-idea-first, IDs suppressed) see `somin-agency-deck`.
+Read this when building the deck. Build it from `brand.json` (identity and palette: `brand.colors.*`, pillar and verdict colours `brand.category_colors.*`), `scope.json` and the analysis JSONs; hardcode no client, and derive bespoke copy from the data (an optional `brand.narrative` block can override it). For the agency PITCH structure (~16–20 slides, big-idea-first, IDs suppressed) see `somin-agency-deck`.
 
 ## Ordering principle, v2 — setup, then diagnosis, then audience, then engine
 
@@ -18,7 +18,7 @@ Two concrete changes from the old default:
 
 **If a future engagement asks for the OLD personas-first order instead:** that is a legitimate, different default — don't silently pick one. Ask the client which they want (as was done here) and record the answer; do not assume v2 fits every engagement just because it is now the template default.
 
-**Section dividers (now 6, was 5).** `build_deck.js` groups the deck into 6 named parts and inserts a full-bleed dark title card before each (default ON — see SKILL.md → "Deck structure"): "Setup & Method" (before the audience-defined slide), "Whitespace & Trends" (before the whitespace cross-check — covers whitespace, trend and the prioritisation/selection-logic slide), "The Audience" (before persona commons — new in v2, replacing the old "Audience & Evidence" divider now that personas no longer lead), "The Engine" (immediately before Brand Permission, reinforcing the Brand-permission-leads-the-engine guardrail below), "Calendar & Execution", "Proof & Recommendations". These boundaries are load-bearing — if you restructure a section in this file, update `sectionDivider()`'s call sites in `build_deck.js` to match (including each call's `total` argument, now 6), so the divider titles never describe a section that no longer starts where the divider sits. `build_deck.js` also carries a short ordering-note comment block right before its first slide — keep that comment in sync with this section if the order changes again.
+**Section dividers (now 6, was 5).** The deck is grouped into 6 named parts and inserts a full-bleed dark title card before each (default ON — see SKILL.md → "Deck structure"): "Setup & Method" (before the audience-defined slide), "Whitespace & Trends" (before the whitespace cross-check — covers whitespace, trend and the prioritisation/selection-logic slide), "The Audience" (before persona commons — new in v2, replacing the old "Audience & Evidence" divider now that personas no longer lead), "The Engine" (immediately before Brand Permission, reinforcing the Brand-permission-leads-the-engine guardrail below), "Calendar & Execution", "Proof & Recommendations". These boundaries are load-bearing — if you restructure a section in this file, update the dividers to match (renumbering all 6), so the divider titles never describe a section that no longer starts where the divider sits. 
 
 ## Section 0 — Orientation + provenance (slides 1–3) [BRIEFING: how this was made, before any analysis]
 
@@ -68,7 +68,7 @@ Personas are introduced here, immediately after the diagnosis has surfaced the p
 
 ## Section 4 — The Engine: permission, integration, chains, propositions (slides 20–25) [BRIEFING]
 
-**Ordering guardrail — Brand permission OPENS this section, before integration/chains/propositions.** It has drifted in at least one engagement build (ended up re-grouped with the persona/proposition slides much later in the deck, after an ad hoc edit merged the prioritisation and strategic-frame sections and shuffled Brand Permission along with it). Brand permission answers "why does the brand get to say this at all" — it has to land before the reader sees the engine's output (chains, propositions), not alongside it. If you ever hand-edit `build_deck.js`'s section order for one engagement, verify Brand Permission is still the FIRST slide of this section — don't just check that it exists somewhere in the deck.
+**Ordering guardrail — Brand permission OPENS this section, before integration/chains/propositions.** It has drifted in at least one engagement build (ended up re-grouped with the persona/proposition slides much later in the deck, after an ad hoc edit merged the prioritisation and strategic-frame sections and shuffled Brand Permission along with it). Brand permission answers "why does the brand get to say this at all" — it has to land before the reader sees the engine's output (chains, propositions), not alongside it. If you ever change the section order for one engagement, verify Brand Permission is still the FIRST slide of this section — don't just check that it exists somewhere in the deck.
 
 | # | Title | Content |
 |---|---|---|
@@ -98,9 +98,9 @@ Personas are introduced here, immediately after the diagnosis has surfaced the p
 | Slide | Content |
 |---|---|
 | Appendix divider | Full-bleed dark title card, now scoped to just the creative library ("The full creative library rendered from this briefing's insight chains") — Method Notes and Additional Content Territories no longer live here; see Section 0. |
-| Creative library (if creative concepts were built) | One slide per pillar, TOFU / MOFU / BOFU side by side: the concept visual (schematic, or a creative the user supplied), hook, caption and CTA, labelled Schematic or Supplied creative. Built by `build_deck.js` from `creatives/concepts.json`. |
+| Creative library (if creative concepts were built) | One slide per pillar, TOFU / MOFU / BOFU side by side: the concept visual (schematic, or a creative the user supplied), hook, caption and CTA, labelled Schematic or Supplied creative. Built from `creatives/concepts.json`. |
 
-## Layout constants (consumed by build_deck.js)
+## Layout constants
 
 - Slide size: 13.333 × 7.5 (WIDE)
 - Headline font size: 22pt for normal, 28–40 for hero/promise
@@ -109,7 +109,7 @@ Personas are introduced here, immediately after the diagnosis has surfaced the p
 - Dark surfaces (slides 1, 7, 14, 31): use `brand.palette.dark_utility`
 - Light surfaces (everywhere else): `brand.palette.neutral_light` (typically white)
 - Accent rules and stat numbers: `brand.palette.primary`
-- Reserved footer band: the footer + page number occupy a strip at the bottom of every slide (`FOOT = 6.9`, i.e. y ≈ 6.9–7.5). All body content, captions, footnotes and the last row of any card grid MUST clear it — size grids and place footnotes against the band's top edge, not the slide edge. `deck-qa-brand` C7 fails footer collisions.
+- Reserved footer band: the footer + page number occupy a strip at the bottom of every slide (y ≈ 6.9–7.5 in). All body content, captions, footnotes and the last row of any card grid MUST clear it — size grids and place footnotes against the band's top edge, not the slide edge. Step 13 fails footer collisions.
 
 ## Numeric consistency rule
 
@@ -131,7 +131,7 @@ Any slide that displays a literal number — summary stats, footprint stats, hea
 11. When a slide presents a SOMIN object (proposition, study, moment), it MUST show that object's real fields retrieved from the API — never invented content, never the defining fields dropped.
 12. No text may overflow its box, overlap another element, or run past the slide edge — verified on the rendered PDF, not the builder source.
 
-All twelve rules are verified by the `deck-qa-brand` skill at Step 13 before the deck is deliverable.
+All twelve rules are verified at SKILL.md Step 13 before the deck is deliverable.
 
 ## Adaptive sizing summary
 
@@ -140,7 +140,7 @@ base_content_slides = 31   (v2 ordering — includes Method Notes + Territories,
                              unnumbered appendix extras and are now numbered slides 2-3)
 + 6 section dividers (Setup & Method / Whitespace & Trends / The Audience / The Engine /
   Calendar & Execution / Proof & Recommendations) -- default ON, scope.section_dividers:false to drop
-+ 1 appendix divider (always emitted by build_deck.js)
++ 1 appendix divider (always included)
 + up to 3 Creative Library slides (one per pillar) when creatives/concepts.json exists
 + 3 if influencerWorkspaceId is provided (companion slides 13B + 15B + 18B)
 - 1 if analysisIntervalDays < 90 (trend matrix slide replaced)
@@ -148,4 +148,4 @@ base_content_slides = 31   (v2 ordering — includes Method Notes + Territories,
 + 1 wireframe slide per additional 4 calendar posts above 39
 ```
 
-`build_deck.js` alone (no influencer, no creative library) produces 38 slides for a standard single-market run: 31 content + 6 dividers + 1 appendix divider. Most engagements land between 36 and 42 slides from the builder, plus up to 3 Creative Library slides.
+A standard deck (no influencer, no creative library) has 38 slides for a standard single-market run: 31 content + 6 dividers + 1 appendix divider. Most engagements land between 36 and 42 slides from the builder, plus up to 3 Creative Library slides.

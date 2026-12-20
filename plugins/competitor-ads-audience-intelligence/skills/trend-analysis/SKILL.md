@@ -113,4 +113,4 @@ This is a verification step, not optional colour: a decline shown to a client th
 ## Token discipline
 
 - Don't paste full `studies-get` outputs into context. Extract theme summaries into a working table on disk, then analyse the table.
-- The classification scripts in scripts/ can take the matrix as a JSON and emit verdicts deterministically.
+- Classify with code from the matrix JSON so the verdicts are deterministic.

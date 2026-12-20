@@ -21,21 +21,12 @@ Turn a client URL into a structured brand JSON. Built to be called once per clie
 
 1. **Confirm or solicit the URL.** If the conversation contains a client URL, use it. Otherwise ask once.
 2. **Fetch the homepage screenshot** if available (user upload), OR fetch the homepage HTML via `web_fetch`. Screenshots give pixel-accurate colors; HTML gives voice/facts. Both is best.
-3. **Run the palette extractor** on any screenshot:
-   ```bash
-   python scripts/extract_palette.py <screenshot.png> > palette.json
-   ```
-4. **Run the voice extractor** on the homepage and 1–3 key pages (about, products, contact):
-   ```bash
-   python scripts/extract_voice.py <homepage_url> [page2] [page3] > voice.json
-   ```
-5. **Assemble** the two into a single brand JSON:
-   ```bash
-   python scripts/assemble_brand_json.py palette.json voice.json > brand.json
-   ```
+3. **Extract the palette** from any screenshot: sample the dominant colours with a short script (k-means on the pixels, after flattening transparency onto white), and record each colour's hex, its share of the image and its likely role (background, text, accent). Save as `palette.json`.
+4. **Extract the voice** from the homepage and 1–3 key pages (about, products, contact): taglines, recurring phrases, tone words, real CTAs, and verified facts (offerings, contact details, addresses), each with the URL it came from. Save as `voice.json`.
+5. **Assemble** both into one `brand.json` following `references/brand-schema.md`.
 6. **Validate** that every claim in `brand.json` traces to a source URL or screenshot. Strip anything inferred.
 
-If no screenshot is available, attempt CSS-based color extraction (the voice extractor has a `--colors` flag for parsing inline styles and CSS variables). Note in the output that palette accuracy is "CSS-derived, not pixel-verified".
+If no screenshot is available, attempt CSS-based color extraction (read inline styles and CSS variables from the fetched pages). Note in the output that palette accuracy is "CSS-derived, not pixel-verified".
 
 ## Output schema
 

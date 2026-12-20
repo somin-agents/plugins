@@ -6,9 +6,8 @@ Turns SOMIN's collected competitor ads and organic posts into decisions: where a
 
 - **Strategy, Tactical and Calendar dashboard** (`somin-strategy-and-tactical-insights`): offers, launches, paid activity, territories and whitespace, SOMIN personas and tensions, insight chains inside every direction the brand uses, propositions, and a 12-week calendar with a creative concept in every slot. Every number opens the real posts behind it.
 - **Brand briefing deck** (`somin-brand-deck`): competitor creative diversity, the whitespace-and-trend gate, the persona → tension → angle → story chain, propositions, moments, and a calendar with a creative concept on every post, as a PPTX and PDF.
-- **Competitor product and market insights** (`competitor-product-market-insights`): the multi-market dashboard engine behind the above.
 - **Creative concepts** (`creative-concepts`): Claude writes the hook, caption, CTA and visual idea for each post from the SOMIN insight chains, moments and propositions.
-- Supporting method skills: trend analysis, whitespace analysis, persona and tension discovery, insight creation, propositions, moments, calendar, briefs, creative diversity scoring, creative scoring, scope questions and deck QA.
+- Supporting method skills: trend analysis, whitespace analysis, persona and tension discovery, insight creation, propositions, moments, calendar, briefs, creative diversity scoring, creative scoring and scope questions.
 
 ## Install
 

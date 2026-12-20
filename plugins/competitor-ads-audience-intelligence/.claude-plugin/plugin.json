@@ -10,7 +10,7 @@
   "homepage": "https://somin.ai",
   "repository": "https://github.com/somin-agents/plugins",
   "license": "SEE LICENSE IN LICENSE",
-  "icon": "icon.png",
+  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://cloud.somin.ai/manuals/somin-mcp-claude.html",
   "supportUrl": "mailto:ask@somin.ai",
   "privacyPolicyUrl": "https://somin.ai/privacy-policy/",

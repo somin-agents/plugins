@@ -1,6 +1,6 @@
 ---
 name: "creative-concepts"
-description: "Writes creative concepts (hook, caption, CTA, format and visual idea) from SOMIN insight chains, moments and propositions, then draws each one as a schematic wireframe ready to brief. Shared creative step of somin-brand-deck, somin-strategy-and-tactical-insights and competitor-product-market-insights. Requires the SOMIN connector."
+description: "Writes creative concepts (hook, caption, CTA, format and visual idea) from SOMIN insight chains, moments and propositions, then draws each one as a schematic wireframe ready to brief. Shared creative step of somin-brand-deck and somin-strategy-and-tactical-insights. Requires the SOMIN connector."
 ---
 
 # Creative concepts from SOMIN insight chains
@@ -32,10 +32,7 @@ Schema and an example: `references/concept-schema.md`.
 
 ## Schematic visuals
 
-```bash
-python3 <this skill>/scripts/schematic.py --concepts concepts.json --out creatives/ --theme schematic_theme.json
-```
-`schematic_theme.json` = `{name, paper, ink, accent, soft}` from the measured palette. Each PNG shows the stage and subtype, a logo zone (never a drawn logo), the scene in words (or the reel's shot list), the exact hook, the caption, the badge and the CTA button. It is a layout brief, not a picture: label it "Schematic" wherever it appears and never score it.
+Draw one schematic per concept in the measured palette (paper, ink, accent, soft), as an image or a card in the output itself, at the concept's format. Each schematic shows the stage and subtype, a logo zone (never a drawn logo), the scene in words (or the reel's shot list), the exact hook, the caption, the badge and the CTA button. It is a layout brief, not a picture: label it "Schematic" wherever it appears and never score it.
 
 ## Output
 

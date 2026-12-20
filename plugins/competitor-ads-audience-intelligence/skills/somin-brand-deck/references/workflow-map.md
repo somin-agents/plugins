@@ -1,6 +1,6 @@
 # Workflow Map — Skill Dependency Chain
 
-> **Variant: BRAND / cross-market briefing.** The dependency chain below is the full SOMIN analysis, run in full. This variant *presents* all of it — persona-led, engine-as-layers, share-of-voice depth, brand-permission + integration beats, full audit trail (~32 slides). The analysis internals it calls are `insight-creation-brand`, `content-brief-brand` and `deck-qa-brand`; all other analysis skills (`trend-analysis`, `whitespace-analysis`, `moment-generation`, etc.) are shared and unforked. Trend directions are prior-year-verified before they reach a slide.
+> **Variant: BRAND / cross-market briefing.** The dependency chain below is the full SOMIN analysis, run in full. This variant *presents* all of it — persona-led, engine-as-layers, share-of-voice depth, brand-permission + integration beats, full audit trail (~32 slides). The analysis internals it calls are `insight-creation-brand` and `content-brief-brand`, with the QA checklist in SKILL.md Step 13; all other analysis skills (`trend-analysis`, `whitespace-analysis`, `moment-generation`, etc.) are shared and unforked. Trend directions are prior-year-verified before they reach a slide.
 
 ```
 START: client name + URL + workspace IDs + profile IDs + publish interval
@@ -54,7 +54,7 @@ START: client name + URL + workspace IDs + profile IDs + publish interval
 ├─[12a]─ content-brief-brand × N → briefs.json
 │        (one call per calendar slot, consumes brand.json)
 │
-├─[12b]─ scripts/build_deck.js ──────→ strategy_deck.pptx ──→ .pdf
+├─[12b]─ build the deck (slide artifact or pptx) → strategy_deck ──→ .pdf
 │        (consumes ALL JSONs above + brand.json)
 │
 ├─[12B]─ creative-concepts: copy + visual idea per calendar post from the SOMIN chains
@@ -63,13 +63,13 @@ START: client name + URL + workspace IDs + profile IDs + publish interval
 ├─[12c]─ ONLY IF the user supplied finished creatives and agreed to upload them:
 │        SOMIN:posts-upload (image URL + hook) → poll SOMIN:posts-search
 │        (source=OWNED; async, 10–30+ min) → flag clickability High ≥ 0.80
-│        → scripts/score_annotate.py ──→ "Predicted performance" +
+│        → "Predicted performance" +
 │        "Top performer potential" slides + tile badges
 │        (SKIP the summary slide if 0 creatives reach ≥ 0.80; see the creative-scoring skill)
 │
-└─[13]── deck-qa-brand ───────────────────→ PASS / FAIL verdict
+└─[13]── QA checklist (SKILL.md Step 13) ──→ PASS / FAIL verdict
          (verifies the rendered deck against its source JSONs;
-          FAIL → fix + rebuild from 12b → re-run deck-qa-brand)
+          FAIL → fix + rebuild from 12b → re-run the checklist)
               │
               ▼ (only on PASS)
          USER DELIVERABLE

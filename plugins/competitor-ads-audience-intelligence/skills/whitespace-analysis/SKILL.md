@@ -116,4 +116,4 @@ Visual treatment (see slide 12 in deck): two charts side-by-side, n=200 chart wi
 ## Token discipline
 
 - Don't paste study JSON. Extract the matrix to a working file.
-- The verdict computation is deterministic — can run as a script if needed (scripts/verdict_solver.py — not yet implemented; current version is reasoning-based).
+- The verdict computation is deterministic: compute it with code from the cohort shares, not by hand.

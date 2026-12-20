@@ -18,7 +18,7 @@ Everything is counted from real SOMIN posts and ads, and every number opens the 
 ## 0. Connections (run first, every time)
 
 1. **SOMIN is required.** Load the SOMIN connector's tools with ToolSearch (`+somin workspaces-list`) and call `workspaces-list`. If no SOMIN tool loads, or the call fails with an authentication error, **stop**. Do not build any part of the dashboard from web search, memory or general knowledge. Tell the user in plain words that this skill runs on SOMIN data and needs the SOMIN connector (https://cloud.somin.ai/mcp) connected and signed in, then wait.
-2. **No scraping.** Never drive a browser to read ad libraries, social platforms, search tools or listening tools as a substitute for SOMIN data. The only non-SOMIN source the engine reads is first-party brand and competitor websites (optional Website channel), fetched page by page.
+2. **No scraping.** Never drive a browser to read ad libraries, social platforms, search tools or listening tools as a substitute for SOMIN data. The only non-SOMIN source is first-party brand and competitor websites (optional Website channel), fetched page by page.
 
 ## 1. Check, then ask what to build (every run)
 
@@ -53,7 +53,7 @@ If the run prompt already says what to build, skip the question, build that, and
 9. **SOMIN audience layer** (section 4A): Recommended. Writes new objects into the user's SOMIN workspaces, so create nothing unless it is ticked. When studies and stories already exist, offer "Reuse the existing studies" as its own option.
 10. **SOMIN products, propositions and moments** (section 4D): Recommended with the audience layer; they feed the value proposition and the Calendar tab.
 11. **Channels**: every channel SOMIN collects for the workspaces. The client's priority platforms become a channel preset.
-12. **Websites**: the brand's and competitors' own sites through the engine's Website channel, recommended (the page's Website tick box starts off).
+12. **Websites**: the brand's and competitors' own sites through the Website channel, recommended (the page's Website tick box starts off).
 13. **Client lens**: when the prompt or a project doc gives the client's priorities, offer them: their measurement framework (e.g. earned, shared, owned and paid), priority platforms and audience, their own names for demand spaces, and regulatory limits (e.g. no product in ads for a restricted category).
 14. **Head-to-head rivals**: offered when the prompt names one or two main rivals; one tab per rival.
 15. **Page mode**: audit (default) shows a one-line coverage note under the filters and lists gaps in Sources. Demo: no missing-data claims on the page; drop empty rows rather than label them; keep every caveat in Sources and the hand-over. Never invent a number in either mode.
@@ -134,7 +134,9 @@ The page ends with a Sources and scope panel and a footer that names SOMIN as th
 
 ## 4. Build the base dashboard
 
-Use the bundled `competitor-product-market-insights` skill as the engine (harvest, merge, insights, whitespace, packets, chains, creative concepts, thumbnails, encode, build, QA, publish). Do not hand-compute numbers in chat. Run-specific rules:
+Build the dashboard yourself from SOMIN data. Save every SOMIN result to JSON files in the working folder, compute every figure with code you write for the run (never by hand in chat), and publish one self-contained page: the session's dashboard artifact type when it offers one, otherwise a single HTML artifact. Run-specific rules:
+
+- **Tactical reads come from SOMIN concept breakdowns.** Offers and promotions from `posts-aggregate` with `breakdown: PERKS_INCENTIVE`; territories and customer needs from `TOPIC_CATEGORY`, `CUSTOMER_NEED` and `TACTICAL_BRAND`; products from `MAIN_PRODUCT`; tone from `TONES`. Run each per profile and month, paid (`ADS_LIBRARY`) and organic (`PAGES`) kept apart. A launch is an offer or product value first seen in the window; list its first-seen date and the posts behind it.
 
 - **Harvest** month by month per profile from SOMIN (`PAGES`, and `ADS_LIBRARY` when paid exists; creators from their own workspace). Gate each profile against `posts-aggregate`; re-pull any profile more than 2% short. Move multi-country advertisers' ads to the market of each ad's own country.
 - **Niche filter** from item 3, applied identically to brands and creators. Placeholder ad dates stay for content but are excluded from ad-day and new-ad counts.
@@ -152,7 +154,7 @@ Build this before the selected pillars and the insight chains, so chains follow 
 3. **Poll.** After about 90 seconds, call `studies-get` with every study ID in one call. Retry an unfinished study once later; re-create a failed one once with a wider window; never loop. Flag a theme as thin under about 10 posts and show that sample size wherever it is used.
 4. **Trends and whitespace on the tensions.** Run `trend-analysis` (with its prior-year pass) and `whitespace-analysis` on the study themes. Map each tension to the pillar it fits and add an "Audience tension" column to the territory table.
 5. **Insight creation.** For each selected pillar (default 3 per market), run `insight-creation-brand` on the best-fitting persona × tension: characters (`persona-create_characters`), angles (`theme-generate_angles`) and stories (`story-create`). Break pillar-ranking ties with tension support: RISING, EMERGING or WHITESPACE ranks higher.
-6. **Feed the chains.** Write the personas, tensions, quotes, angles and stories into the engine's `somin_insights.json` so its chains quote them. Each chain's Insight step shows the persona and tension, one quote copied word for word, the angle and story, the sample size, and links to the study (`cloud.somin.ai/app/a/{ws}/studies/{id}`) and the story (`cloud.somin.ai/app/inspire/insights/story/{id}`). A chain whose lane has no matching tension says so; it never borrows one.
+6. **Feed the chains.** Write the personas, tensions, quotes, angles and stories into `somin_insights.json` so the chains quote them. Each chain's Insight step shows the persona and tension, one quote copied word for word, the angle and story, the sample size, and links to the study (`cloud.somin.ai/app/a/{ws}/studies/{id}`) and the story (`cloud.somin.ai/app/inspire/insights/story/{id}`). A chain whose lane has no matching tension says so; it never borrows one.
 7. **Dashboard.** A "Who we are talking to" section before Selected pillars: one card per persona with its tensions, sample sizes, a quote and the study link.
 8. **If it can't run**, build data-led chains, mark each Insight step "No SOMIN study covers this market yet", and list the gap in Sources and the hand-over.
 
@@ -190,7 +192,7 @@ When ticked: `products-list`, and `product-create` once per product line from th
 
 Follow the bundled `creative-concepts` skill. Every concept is written by Claude from SOMIN only: the pillar's chain (persona, tension, verbatim quote, angle, story), the slot's SOMIN moment and proposition, and the brand facts and service constraints. Each concept carries a hook (7 words or fewer, inside the measured word band), a caption in the brand's copy style, a real CTA on BOFU, a format, and a visual idea (layout, scene, subject, setting, mood, text zone, shots for reels), in each market's language.
 
-- **Schematic (default).** The engine's `concepts.py schematic` draws a wireframe per concept: layout, exact copy, logo zone and the scene in words. No image or video data. Label them "Schematic" everywhere.
+- **Schematic (default).** Draw a wireframe per concept as the `creative-concepts` skill describes: layout, exact copy, logo zone and the scene in words. No image or video data. Label them "Schematic" everywhere.
 - **Scoring.** Only the brand's own finished creative images, supplied by the user, and only when ticked: `creative-scoring` uploads them to the workspace as owned content and flags "Top performer potential" when the class is ABOVE_AVERAGE and the probability is ≥ 0.80. Never score schematics.
 
 ## 5. Rules for labels (fixed, checked in this order)
