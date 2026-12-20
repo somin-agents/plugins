@@ -83,4 +83,4 @@ This is exactly the input shape that content-calendar-build consumes.
 - **content-brief-brand** consumes: trigger_label, trigger_description, story_id (from insight chain)
 - **somin-brand-deck** audit trail consumes: just the moment IDs and a summary count
 
-The full triggers JSON is large — store on disk, pass paths between skills.
+The full triggers JSON is large — store on disk and have each skill read it from there.

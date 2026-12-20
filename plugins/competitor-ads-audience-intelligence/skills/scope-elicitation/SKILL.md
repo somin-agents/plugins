@@ -34,7 +34,7 @@ This is the source of truth. Every downstream step reads `scope.json`; every fie
 
 | Dimension | Default | Ask only if |
 |---|---|---|
-| `markets` | Infer from the prompt (workspace names, brand profiles, country mentions in the request) | The prompt names a brand or workspace but markets are ambiguous (e.g. "build a deck for Defender" with no country) — propose all detected JLR/brand workspaces by NAME and let the user multi-select |
+| `markets` | Infer from the prompt (workspace names, brand profiles, country mentions in the request) | The prompt names a brand or workspace but markets are ambiguous (e.g. "build a deck for Northwind" with no country) — propose all detected brand workspaces by NAME and let the user multi-select |
 | `time_window_days` | 365 (12 months) | The prompt names a time anchor that is ambiguous — "this year" (Jan→now, or trailing year?), "Q3" (which year?) — ask with concrete date options |
 | `run_trends` | `true` | Never asked — analysis runs by default |
 | `prior_year_verification` | `true` | Never asked — directional claims must be verified |
@@ -56,7 +56,7 @@ This is the source of truth. Every downstream step reads `scope.json`; every fie
 
 Read the original prompt and pull every dimension you can:
 
-- **Markets** — look for country names, country codes (UK/JP/US/IN/MX/ZA), region words, workspace names ("JLR UK", "Defender Japan"), brand-profile mentions
+- **Markets** — look for country names, country codes (UK/JP/US/IN/MX/ZA), region words, workspace names ("Northwind UK", "Northwind Japan"), brand-profile mentions
 - **Time anchor** — "Q3 2026", "last 6 months", "trailing year", explicit ISO dates
 - **Influencer / creator panel** — phrases like "Cars Influencers", "Foodie Creators", "the panel", "matched creator workspaces"
 - **Publish window** — "next quarter", "Aug→Oct 2026", "the next 12 weeks"
@@ -181,7 +181,7 @@ A workspace is a creator panel candidate if its name (case-insensitive) contains
 "audience proxy"
 ```
 
-For a multi-market engagement, match by market in the name (e.g. "Cars Influencers UK" pairs with the JLR UK workspace). If only one panel candidate exists and there are multiple markets, ask whether to use it across all markets or only one.
+For a multi-market engagement, match by market in the name (e.g. "Cars Influencers UK" pairs with the Northwind UK workspace). If only one panel candidate exists and there are multiple markets, ask whether to use it across all markets or only one.
 
 ## The audit-trail surface
 
@@ -212,7 +212,7 @@ This makes "what was actually delivered" inspectable by anyone reviewing the dec
 
 ## Common failure modes
 
-- **Asking when the prompt already answered** — re-read the prompt before asking. "build a Defender deck across UK/JP/US with Cars Influencers panels" answers markets AND influencer panel; ask nothing.
+- **Asking when the prompt already answered** — re-read the prompt before asking. "build a Northwind deck across UK/JP/US with Cars Influencers panels" answers markets AND influencer panel; ask nothing.
 - **Asking for IDs** — never. Workspace names, brand names, panel names. The skill itself resolves IDs from names via `workspaces-list` / the engagement registry.
 - **Filling defaults silently without recording them** — every defaulted field has `source: "default"` in `ask_decisions`. The audit trail must show what was defaulted, not just what was asked.
 - **Reduced scope without an audit entry** — if `run_wireframes: false`, the audit-trail slide must say so. A reduced-scope deck whose audit-trail slide doesn't acknowledge the reduction fails the deck's QA completeness check.

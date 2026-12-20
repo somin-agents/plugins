@@ -64,4 +64,4 @@ Example MESSAGE: *"To the mother who's been driving here since 2019. Rewarding d
 1. **Never invent.** If a fact isn't in brand.json or the source story, don't write it.
 2. **One claim per message.** Don't stack "RAD-certified, Vaganova-trained, 12 years running, $88 referral". Pick one.
 3. **No corporate filler.** Cut "We are pleased to", "We are excited to", "Don't miss out". Start with the noun.
-4. **Local specifics beat global generic.** "Orchard Gateway #04-17" beats "our two locations".
+4. **Local specifics beat global generic.** "Example Mall #04-17" beats "our two locations".

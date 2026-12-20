@@ -73,8 +73,8 @@ Output:
     "phones": ["+65 8869 0511"],
     "emails": ["hello@allegro.example"],
     "addresses": [
-      "Orchard Gateway #04-17, 277 Orchard Road",
-      "Kinex Mall #03-03/04, 11 Tanjong Katong Rd"
+      "Example Mall #04-17, 1 Example Road",
+      "Sample Plaza #03-03, 2 Sample Street"
     ],
     "socials": {
       "instagram": "allegroschool",

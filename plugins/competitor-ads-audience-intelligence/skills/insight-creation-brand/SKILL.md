@@ -104,4 +104,4 @@ For a 3-pillar editorial calendar (typical SOMIN deck), run insight-creation 3 t
 
 - Capture IDs first, full text second. The IDs are what downstream skills need.
 - Story `summary` is the most valuable field — paste only the summary into context, not the full SOMIN object.
-- For 3-chain orchestration, write each chain's output to disk; pass file paths to proposition-creation.
+- For 3-chain orchestration, write each chain's output to disk; hand those files to proposition-creation by name.

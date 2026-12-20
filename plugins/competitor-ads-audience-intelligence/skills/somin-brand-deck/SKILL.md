@@ -338,7 +338,7 @@ See `references/workflow-map.md` for the full dependency graph.
 - **Schematic presented as a finished creative** — a schematic is a layout and a written scene, not an image. Label it "Schematic" everywhere; never score it, never call it a render.
 - **Creative scene implies a service the brand does not offer** — e.g. a clinician visiting a family home for a hospital that does no home visits. Record `brand.service_constraints[]` before authoring concepts and check every visual idea against them.
 - **Palette or copy length taken from anywhere but the brand's organic timeline** — a website palette or a category-typical word count produces creatives that don't match the brand's feed. Both are measured, every run (§ "Two measured rules").
-- **Omitting `profileIds` in `posts-aggregate` / `posts-search`** — it does NOT mean "all profiles"; it silently returns a partial workspace (observed: 1,935 posts vs 3,082 for the seven explicit profiles). Always pass explicit IDs for share-of-voice denominators. And the reverse leak: an explicit `profileIds` can still return another profile's items (observed: a Mount Elizabeth query returned 17 Gleneagles ads, and `posts-aggregate` leaked identically) — verify `profile.id` on every item.
+- **Omitting `profileIds` in `posts-aggregate` / `posts-search`** — a query without `profileIds` covers the workspace's default profiles, not necessarily every profile in it. Always pass the explicit profile IDs of every brand in the read.
 - **Headline wraps into the subtitle, or labels overprint marks** — see Step 12 "Layout gates"; Step 13 fails any overlap.
 - **Personas buried instead of leading the Engine section** — under v2 ordering, personas lead The Audience + The Engine sections (not the whole deck — see "Ordering, v2" above), and within those sections the order is still persona → tension → post evidence. A wall of disconnected tensions with no persona to hang them on reads as implausible to the client, regardless of which section it's in.
 - **v2 ordering applied inconsistently (v2 opt-in only)** — a deck where Method Notes/Territories sit at the front but personas are STILL ordered before Whitespace & Trends (or vice versa) is a half-applied reorder, not a deliberate choice. Apply both changes from "Ordering, v2" together, or neither (if the engagement explicitly wants the old personas-first order).
@@ -385,4 +385,4 @@ See `references/workflow-map.md` for the full dependency graph.
 ## Token discipline
 
 - Most token-expensive skill in the library — use deliberately
-- All intermediate JSONs on disk; pass paths between steps
+- All intermediate JSONs on disk; each step reads the files the previous step wrote
