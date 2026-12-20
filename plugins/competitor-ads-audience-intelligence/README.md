@@ -35,14 +35,24 @@ If you have finished creative images of your own, they can optionally be uploade
 
 ## What it can do in your SOMIN account
 
-The SOMIN connector's read tools run freely. Its other tools change data in your SOMIN workspaces, and Claude asks before each one:
+The plugin uses the SOMIN connector (https://cloud.somin.ai/mcp). Its read tools only read data. These tools change data in your SOMIN workspace, and Claude asks you before each call:
 
-- **Create:** Perspective Studies, characters, strategic angles, insights (stories), moments, propositions, products and SOWISE pages.
-- **Upload:** your own posts and creative images as owned content, so they can be analysed and scored.
-- **Edit:** the title and description of a study artifact (persona, pain point and so on), and the name and HTML of a SOWISE page.
-- **Delete:** a SOWISE page.
+| Tool | What it does in your account |
+|---|---|
+| `page-create` | Creates a SOWISE page (an HTML page) in your workspace |
+| `page-edit` | Changes the name or HTML of an existing SOWISE page |
+| `page-delete` | Deletes a SOWISE page |
+| `study-artifact-edit` | Changes the title or description of a study artifact (persona, pain point and similar) |
+| `posts-upload` | Uploads your own posts and images to your workspace as owned content |
+| `studies-create` | Creates a Perspective Study |
+| `persona-create_characters` | Creates characters from personas |
+| `theme-generate_angles` | Creates strategic angles for a theme |
+| `story-create` | Creates an insight (story) |
+| `moments-create` | Creates moments |
+| `propositions-create` | Creates propositions for a product |
+| `product-create` | Creates a product |
 
-The skills only use these after you agree in the run. Nothing is ever published to a social network or ad account, and the plugin never sends messages, creates or edits ads, spends ad budget, makes payments or changes anyone's access.
+The skills use these only after you agree in the run. Nothing is posted to social networks or ad accounts, and the plugin does not send messages, create or edit ads, spend ad budget, make payments or change anyone's access.
 
 ## Data it sends
 
