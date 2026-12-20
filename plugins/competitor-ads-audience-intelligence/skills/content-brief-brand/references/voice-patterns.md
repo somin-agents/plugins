@@ -12,7 +12,7 @@ When writing MESSAGE and CTA fields, calibrate to the brand's tone. The brand.js
 
 Example MESSAGE: *"Twelve weeks. Same plié. The work that compounds."*
 
-## Kiasu-friendly (Singapore parent audience — Allegro specifically)
+## Kiasu-friendly (Singapore parent audience — Lumen specifically)
 - Acknowledges the cultural anxiety (kiasu = fear of losing out)
 - Practical, specific, no fluff
 - Often uses Q&A framing

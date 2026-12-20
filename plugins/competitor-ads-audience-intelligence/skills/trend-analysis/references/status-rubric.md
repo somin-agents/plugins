@@ -63,7 +63,7 @@ Absent (0%) for the first half of the window range, present and increasing in th
 Share %:  0    0    0    3    7    12   ← EMERGING
 ```
 
-These are the most interesting whitespace candidates — new audience demand that competitors haven't met yet. Confidence depends on persistence: 3+ recent windows with growth = MEDIUM/HIGH; 1 window = LOW.
+These are the most interesting whitespace candidates — new content made for the audience that competitors haven't matched yet. Confidence depends on persistence: 3+ recent windows with growth = MEDIUM/HIGH; 1 window = LOW.
 
 ## DECAYED
 

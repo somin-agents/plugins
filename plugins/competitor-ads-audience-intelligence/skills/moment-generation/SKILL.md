@@ -14,7 +14,7 @@ Persona × Tension → Timing Triggers. The supply side of a content calendar �
 This skill is called in two ways:
 
 1. **Directly by a user** asking "what triggers should we plan around?" — the user picks `momentType` themselves from the seven options below.
-2. **By a deck orchestrator** (`somin-brand-deck`) after analysis has run — in this case the orchestrator does not pick types from a default mix. Instead it reads `scope.moments.types` from `scope.json`: if the value is an explicit array, use it; if the value is the sentinel `"derive_from_analysis"`, the orchestrator runs the *Moment-type derivation* table (defined in `scope-elicitation`'s SKILL.md) once per pillar, matching tension shape (lifecycle / calendar-cyclic / decision / search-intent / emotional / vulnerability) to 2–3 of the seven moment types. Each pillar typically gets 2–3 types — never just 1 (underfeeds the calendar), never more than 4 (dilutes pillar weighting).
+2. **By a deck orchestrator** (`somin-brand-deck`) after analysis has run — in this case the orchestrator does not pick types from a default mix. Instead it reads `scope.moments.types` from `scope.json`: if the value is an explicit array, use it; if the value is the sentinel `"derive_from_analysis"`, the orchestrator derives the types once per pillar, matching tension shape (lifecycle / calendar-cyclic / decision / search-intent / emotional / vulnerability) to 2–3 of the seven moment types. Each pillar typically gets 2–3 types — never just 1 (underfeeds the calendar), never more than 4 (dilutes pillar weighting).
 
 In both modes the actual SOMIN call is identical — the only difference is who picks the types.
 
@@ -108,7 +108,7 @@ The moment-type choice per pillar depends on the tension's emotional register �
 
 ## Output
 
-See `references/output-template.md`. Brief form:
+Output, in brief:
 ```
 PILLAR <N> · (persona <id>, tension <id>):
   Moment <id> · type=<type>:

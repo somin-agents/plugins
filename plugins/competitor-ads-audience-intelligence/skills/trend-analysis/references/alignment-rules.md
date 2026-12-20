@@ -38,23 +38,6 @@ Two themes from different windows where summaries overlap by ~60–70%:
 
 A tension that shows up in exactly one window with high share is a **SINGLE-SHOT** classification, not a trend. Common when a campaign or news event dominated a corpus briefly.
 
-## Worked example — Acme Oil Q3
-
-| Underlying tension | Jul 25 | Aug 25 | Sep 25 | Nov 25 | Feb 26 | May 26 live |
-|---|---|---|---|---|---|---|
-| Excitement / Motorsport thrill | — | 35833 (10/53) | 35836 (7/55) | 35998 (53/66) | 36001 (19/48) | 35824 (18/40) |
-| Luxury Access / Personal Expression | — | 35835 (20/53) | 35839 (20/55) | — | 36003 (24/48) | 35823 (11/40) |
-| Heritage / Analogue | — | 35832 (14/53) | 35838 (17/55) | — | — | — |
-| Performance literacy | 35829 (9/17) | — | — | — | — | 35825 (4/40) |
-| EV / Urban mobility | — | — | 35837 (5/55) | — | — | 35828 (2/40) |
-
-Classifications:
-- **Excitement / Motorsport** — RISING (M07 → M11) then SUSTAINED. F1 season pattern detected.
-- **Luxury Access** — SUSTAINED at ~20–25% across most windows
-- **Heritage / Analogue** — DECAYED (present Aug/Sep, gone after)
-- **Performance literacy** — SINGLE-SHOT (Jul only) + late re-emergence (May) → tentatively EMERGING but LOW confidence
-- **EV / Urban mobility** — EMERGING (first appears Sep, persists in May with growth) → MEDIUM confidence
-
 ## Alignment audit trail
 
 Every alignment decision should be recorded in the output:

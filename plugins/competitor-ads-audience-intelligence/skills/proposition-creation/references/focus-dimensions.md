@@ -24,7 +24,7 @@ The four focus dimensions are the lenses through which an insight gets translate
 
 **Examples:**
 - "12-year track record since 2014"
-- "Allegro Loyalty Programme Silver/Gold/Platinum tier structure"
+- "Lumen Loyalty Programme Silver/Gold/Platinum tier structure"
 - "Master teachers with 22+ years of teaching experience"
 - "RAD UK certification"
 
@@ -73,26 +73,3 @@ Skewing too heavy on `promotion` makes the brand sound discount-driven. Skewing 
 Each item in a focus list multiplies the proposition count: `stories × focus_items_per_dimension`. For 3 stories and 3 features + 2 rtbs + 1 usp + 1 promotion = 21 propositions.
 
 For a typical SOMIN deck, aim for **5–7 total focus items across all dimensions** (15–21 propositions per product). Beyond that, the propositions blur — too many micro-variants on the same insight.
-
-## Worked example — Allegro Music Programme
-
-```
-focus: {
-  product_features: [
-    "Piano + Violin + Conducting",
-    "Music + Ballet under one loyalty card"
-  ],
-  rtb: [
-    "12-year track record since 2014",
-    "Allegro Loyalty Programme Silver/Gold/Platinum"
-  ],
-  usp: [
-    "Only Singapore academy that runs Conducting"
-  ],
-  promotion: [
-    "$88 referral credit per friend"
-  ]
-}
-```
-
-→ 6 focus items × 3 stories = 18 propositions.

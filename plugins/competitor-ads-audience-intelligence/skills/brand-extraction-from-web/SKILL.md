@@ -30,7 +30,7 @@ If no screenshot is available, attempt CSS-based color extraction (read inline s
 
 ## Output schema
 
-See `references/brand-schema.md` for the full schema with field-by-field descriptions and an annotated Allegro example.
+See `references/brand-schema.md` for the full schema with field-by-field descriptions.
 
 Short form:
 ```json
@@ -64,4 +64,3 @@ Short form:
 
 - The scripts run silently and write JSON. Do NOT cat the script source unless debugging.
 - When passing `brand.json` to a downstream skill, pass the file path, not the contents inlined.
-- The Allegro example in references/ is the only worked example needed; don't paste it inline.

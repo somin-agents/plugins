@@ -17,28 +17,28 @@ For each aligned tension across the 3 cohorts, classify into exactly one verdict
 - Brand: LOW
 - Competitor: LOW
 
-Best whitespace candidates are tensions where there is real audience demand (HIGH or rising) but nobody — neither the brand nor competitors — is serving it.
+Best whitespace candidates are tensions where creators publish heavily for the audience (HIGH or rising) but nobody — neither the brand nor competitors — is serving it.
 
 ### AUDIENCE LEFT — recover it
 - Audience: HIGH
 - Brand: LOW
 - Competitor: MEDIUM or HIGH
 
-The brand walked away from demand. Competitors now serve it. Re-entry is possible but harder than fresh whitespace.
+The brand walked away from a territory creators still publish in. Competitors now serve it. Re-entry is possible but harder than fresh whitespace.
 
 ### PARTIAL — defensible, deepen
 - Audience: HIGH
 - Brand: MEDIUM
 - Competitor: LOW or MEDIUM
 
-The brand has some presence in a high-demand area where competitors aren't fully present. Deepen the position rather than spread thin elsewhere.
+The brand has some presence in a territory creators publish heavily in, where competitors aren't fully present. Deepen the position rather than spread thin elsewhere.
 
 ### CONTESTED — differentiate hard or exit
 - Audience: HIGH
 - Brand: HIGH
 - Competitor: HIGH
 
-Everyone is fighting for the same audience demand. Either find a sharply differentiated angle, or redirect budget elsewhere.
+Everyone is publishing into the same territory. Either find a sharply differentiated angle, or redirect budget elsewhere.
 
 ### BLOCKED — don't enter
 - Audience: MEDIUM or HIGH
@@ -76,7 +76,7 @@ If a tension's audience share is HIGH but the time window includes a known cultu
 
 If both analyses run, the trend status reshuffles verdicts:
 - WHITESPACE + trend RISING → strongest claim
-- WHITESPACE + trend DECAYED → don't bother; demand is fading
+- WHITESPACE + trend DECAYED → don't bother; the territory is fading
 - BLOCKED + trend FALLING → opportunity opening
 - PARTIAL + trend RISING → urgent; lean in
 - CONTESTED + trend RISING → market growing fast enough that even contested entry can pay off

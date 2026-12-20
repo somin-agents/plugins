@@ -53,10 +53,10 @@ Optional: the underlying story summary (call `SOMIN:studies-get` with the story'
 {
   "date": "2026-08-18",
   "format": "REEL · 60s",
-  "channel": "Instagram Reel · @allegroschool + Facebook (organic + boosted to Singapore parents 30–50)",
-  "message": "Allegro is the only Singapore academy where ballet and piano live in the same loyalty card.",
-  "cta": "→ Read the Kiasu-Friendly Music Q&A at allegro.example/qa/music · Book trial via DM",
-  "why": "Lead post · Aug. Story 1391 (Aina × Multiple Intelligences) + SOMIN Moment 486 / trigger 5051 (Connection Through Creative Expression · Emotional). Parent voice = highest-trust format. Cites Allegro Loyalty Programme as proof.",
+  "channel": "Instagram Reel · @lumenballet + Facebook (organic + boosted to Singapore parents 30–50)",
+  "message": "Lumen is the only Singapore academy where ballet and piano live in the same loyalty card.",
+  "cta": "→ Read the Kiasu-Friendly Music Q&A at lumen.example/qa/music · Book trial via DM",
+  "why": "Lead post · Aug. Story 1391 (Aina × Multiple Intelligences) + SOMIN Moment 486 / trigger 5051 (Connection Through Creative Expression · Emotional). Parent voice = highest-trust format. Cites Lumen Loyalty Programme as proof.",
   "thumbnail_spec": {
     "background_color": "#58C8F0",
     "hero_text": "We came for ballet.\nWe stayed because\nof piano.",
@@ -83,7 +83,7 @@ Optional: the underlying story summary (call `SOMIN:studies-get` with the story'
 **MESSAGE** must:
 - Be ≤ 25 words
 - Be in the brand's voice (pull tone from `brand.voice.taglines` and `tone_words`)
-- Reference a specific Allegro product/service when relevant — use `brand.offerings`
+- Reference a specific Lumen product/service when relevant — use `brand.offerings`
 - NEVER invent product features or claims not in `brand.offerings`, `brand.facts`, or the source story
 
 **CTA** must:

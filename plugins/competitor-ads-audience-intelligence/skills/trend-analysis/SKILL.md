@@ -42,12 +42,12 @@ Time-series tension tracking. Takes N tension studies from the same cohort acros
 
 ## Dual-cohort pattern (recommended for full strategy decks)
 
-When the engagement has BOTH a primary workspace (brand + competitors) AND an audience-proxy workspace (e.g. influencer panel), run this skill TWICE — once per cohort — and compare:
+When the engagement has both a brand workspace (brand + competitors) and a creator panel workspace, run this skill twice, once per cohort, and compare:
 
-- **Primary (brand+comp) trend** = what advertisers are saying month-on-month
-- **Audience-proxy trend** = what audiences are actually engaging with month-on-month
+- **Brand + competitor trend**: what advertisers publish month on month.
+- **Creator trend**: what creators publish *toward* the target audience month on month. This is content made for the audience, not a record of what the audience wants; never call it demand.
 
-The two trends are NOT redundant. Brand+comp lags audience demand by 2–4 months typically. Tensions RISING in audience cohort but LOW/FALLING in brand cohort = EMERGING WHITESPACE (claim before category catches up). See `references/dual-cohort-trends.md` for the 4-cell verdict matrix.
+Brand content typically lags creator content by 2–4 months. See `references/dual-cohort-trends.md` for the verdict matrix.
 
 ## The 5-step workflow
 
@@ -78,7 +78,7 @@ Short form:
 - **DECAYED** — was sustained, has dropped to <5% in latest 2+ windows
 
 ### 5 — Produce the output table
-See `references/output-template.md` for the canonical output format consumed by whitespace-analysis and somin-brand-deck.
+Per cohort, list the window count and range and how themes were aligned; then, per tension: status, confidence, share in each window in order, peak and trough, the aligned study/theme ID pairs, and one or two lines on what drives the pattern. Save it as JSON for whitespace-analysis and the deck.
 
 ## Confidence ratings
 

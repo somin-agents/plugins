@@ -50,7 +50,7 @@ moment triggers available
 < 0.8 → reduce cadence OR call moment-generation for more types
 ```
 
-For Allegro: 9 moments × 5 triggers = 45 triggers ÷ (3 × 13) = 1.15 — works, but tight.
+For Lumen: 9 moments × 5 triggers = 45 triggers ÷ (3 × 13) = 1.15 — works, but tight.
 
 ## Lead-day selection by audience
 

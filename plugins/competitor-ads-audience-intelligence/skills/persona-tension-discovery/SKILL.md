@@ -15,7 +15,7 @@ Foundational research workflow. Output: validated personas + tension themes, eac
 - "What tensions surface in [category / brand / influencer panel]?"
 - "Build me a persona from [these profiles]"
 - "What is [Brand X] currently communicating?"
-- "Compare what audiences ask for vs what brands publish"
+- "Compare what creators publish for an audience vs what brands publish"
 
 ## When NOT to use
 
@@ -88,7 +88,7 @@ Sanity checks:
 
 ## Output shape
 
-See `references/output-template.md` for the structured summary downstream skills consume.
+Per study: its ID, cohort, window and size; per persona and tension: name, theme ID, share, post count and one verbatim quote. Save it as JSON for the downstream skills.
 
 ## Validation discipline — the audit rule
 
@@ -107,7 +107,7 @@ Every number reaching a client deck must trace to a study ID + theme ID. Capture
 
 ## Worked example
 
-The full Acme Oil Q3 trace (6 parallel studies, 6 theme IDs, the audit chain into a 33-slide deck) is in `references/worked-example.md`. Read it when designing a multi-cohort study setup.
+A typical multi-cohort setup runs six studies in parallel (trend windows for the brand set plus last-90-days brand, competitor and creator cohorts) and carries every theme ID through to the deck's audit trail.
 
 ## Token discipline
 

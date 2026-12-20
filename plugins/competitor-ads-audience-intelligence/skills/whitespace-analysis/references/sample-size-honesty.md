@@ -22,29 +22,6 @@ A shared percentage axis says: "These two cohorts spoke about this tension at si
 
 Dual proportional says: "The brand published 3 posts in this category (of 4 total — almost all of its output). The competitor cohort published 98 posts (of 200 — half their output)." The visual asymmetry — a small chart next to a big chart — does the analytical work.
 
-## Example — Allegro May 2026
-
-WRONG (shared % axis):
-```
-Tension          Allegro    Competitor
-Training Gap      75%        49%      ← reads as "Allegro slightly more active"
-Empowering        25%        49%
-Mothers            0%        12%
-```
-
-RIGHT (dual proportional):
-```
-[ Competitor n=200, 0–100 post axis ]    [ Allegro n=4, 0–4 post axis ]
-Training Gap       ████████████ 98          Training Gap   ███ 3
-Empowering         ████████████ 98          Empowering     █   1
-Creativity         █████ 49                 Creativity         0
-Emotional          ███ 29                   Emotional          0
-Mothers            ██ 24                    Mothers            0
-Music              ▏ 2                      Music              0
-```
-
-The right version makes the truth visible: Allegro's voice is too small to compare statistically; competitors run a broad palette including territory Allegro is silent on.
-
 ## Implementation rules for downstream skills
 
 When `somin-brand-deck` builds slide 12 (or any chart showing cohort-vs-cohort comparison):
@@ -53,7 +30,7 @@ When `somin-brand-deck` builds slide 12 (or any chart showing cohort-vs-cohort c
 2. If disparity ratio > 5, build two separate `addChart` calls — one per cohort
 3. Each chart's `valAxisMaxVal` is set to its own cohort's max + 10% headroom (NEVER 100% if the underlying counts don't reach 100)
 4. Header labels above each chart show "n = X posts" prominently
-5. The reading-panel on the slide explicitly states the disparity (e.g. "The competitor chart scale runs 0–100. The Allegro chart scale runs 0–4.")
+5. The reading-panel on the slide explicitly states the disparity (e.g. "The competitor chart scale runs 0–100. The Lumen chart scale runs 0–4.")
 
 ## Verdict implications
 

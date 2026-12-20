@@ -4,10 +4,10 @@ Turns SOMIN's collected competitor ads and organic posts into decisions: where a
 
 ## What it does
 
-- **Strategy, Tactical and Calendar dashboard** (`somin-strategy-and-tactical-insights`): offers, launches, paid activity, territories and whitespace, SOMIN personas and tensions, insight chains inside every direction the brand uses, propositions, and a 12-week calendar with a creative concept in every slot. Every number opens the real posts behind it.
+- **Strategy, Tactical and Calendar dashboard** (`somin-strategy-and-tactical-insights`): offers, launches, paid activity, territories and whitespace, SOMIN personas and tensions, insight chains inside every direction the brand uses, propositions, and a 12-week calendar with a creative concept in every slot. Every number opens the real posts behind it. Optional extras: a captioned walkthrough video of the dashboard (in the languages you choose) and a methodology document.
 - **Brand briefing deck** (`somin-brand-deck`): competitor creative diversity, the whitespace-and-trend gate, the persona → tension → angle → story chain, propositions, moments, and a calendar with a creative concept on every post, as a PPTX and PDF.
 - **Creative concepts** (`creative-concepts`): Claude writes the hook, caption, CTA and visual idea for each post from the SOMIN insight chains, moments and propositions.
-- Supporting method skills: trend analysis, whitespace analysis, persona and tension discovery, insight creation, propositions, moments, calendar, briefs, creative diversity scoring, creative scoring and scope questions.
+- Supporting method skills: brand extraction, trend analysis, whitespace analysis, persona and tension discovery, insight creation, propositions, moments, calendar and briefs.
 
 ## Install
 
@@ -29,7 +29,7 @@ You need a SOMIN account with at least one workspace holding a brand and its com
 
 ## Creative output
 
-Every concept is Claude-written copy plus a **schematic** visual: the layout, the exact copy, a logo zone and the scene described in words, ready to hand to a designer or production team.
+Every concept is Claude-written copy plus a **schematic** visual: the layout, the exact copy, a logo zone and the scene described in words, ready to hand to a designer or production team. Reel concepts come with a timed shot list and can also be cut as a short schematic animatic (9:16) that shows the production team the pacing.
 
 If you have finished creative images of your own, they can optionally be uploaded to your SOMIN workspace for predicted clickability scoring (owned content only; nothing is posted to social networks). Schematics are never scored.
 

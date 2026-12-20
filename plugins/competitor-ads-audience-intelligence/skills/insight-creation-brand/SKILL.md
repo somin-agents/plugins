@@ -71,7 +71,7 @@ SOMIN:story-create({
 Returns: `id`, `name` ("Aina's Journey"), `summary` (the actual insight statement), `characterId`, `angleId`, plus engagement metrics and evidence post IDs.
 
 ### 4 — Return the chain
-Output the full Persona → Tension → Angle → Story chain with all IDs preserved. See `references/output-template.md`.
+Output the full Persona → Tension → Angle → Story chain with all IDs preserved.
 
 ## Reproducibility — the audit chain
 

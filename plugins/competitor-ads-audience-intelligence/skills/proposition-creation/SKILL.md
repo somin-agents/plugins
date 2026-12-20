@@ -107,7 +107,7 @@ See `references/focus-dimensions.md` for guidance on what to put in each focus l
 
 ## Output
 
-See `references/output-template.md` for the canonical output format. Brief form:
+Output, in brief:
 ```
 PRODUCT: id <N> · <Name> · profile <N>
 PROPOSITIONS (count <N>):

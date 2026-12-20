@@ -16,7 +16,7 @@ The mapping is valid when the underlying audience need or strategic concern is t
 
 ## Allowed in whitespace mapping
 
-- **A tension appearing in only 1 or 2 cohorts.** This is often the most important signal. A tension that audience demands but brand and competitors don't cover is by definition WHITESPACE.
+- **A tension appearing in only 1 or 2 cohorts.** This is often the most important signal. A tension the creator panel covers but brand and competitors don't is by definition WHITESPACE.
 - **Merging two themes within one cohort.** If the competitor study returns "Maintenance Education" and "Care Tips" as separate themes but their summaries describe the same friction, merge them and add up the sample sizes.
 
 ## Not allowed
@@ -38,18 +38,3 @@ TENSION: Maintenance Knowledge Gap
 ```
 
 This trail is what makes the analysis reproducible.
-
-## Worked example — Acme Oil Q3 mapping
-
-| Underlying tension | Audience (4612) | Brand (4610) | Competitor (4649) |
-|---|---|---|---|
-| Excitement / Motorsport thrill | 35824 (18/40) | 35815 (35/150) | 36059 (111/200) |
-| Maintenance / Reliability | — (absent) | 35813 (44/150) | 36060 (30/200) |
-| Performance literacy | 35825 (4/40) | — (absent) | 36058 (53/200) |
-| Personal Expression / Luxury | 35823 (11/40) | 35816 (6/150) | — (absent) |
-
-The verdicts:
-- Excitement → BLOCKED (everyone runs it heavy)
-- Maintenance → AUDIENCE LEFT (brand+comp push it but audience doesn't engage)
-- Performance literacy → PARTIAL → CLAIM (audience small but real; comp big; brand absent)
-- Personal Expression → PARTIAL (audience moderate; brand small; comp absent)

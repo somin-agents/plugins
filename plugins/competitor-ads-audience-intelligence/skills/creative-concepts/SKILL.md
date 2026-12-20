@@ -44,4 +44,6 @@ Draw one schematic per concept in the measured palette (paper, ink, accent, soft
 - Nothing outside SOMIN and the brand facts: if the chain does not support a claim, leave it out.
 - One concept per calendar slot; at least one TOFU, MOFU and BOFU per selected pillar.
 - No hype words (unlock, leverage, seamless, game-changing, elevate).
+**Reel animatics (optional).** For a `reel` concept, Claude can also cut a timed animatic: a 9:16 MP4 with one schematic frame per shot, the shot's on-screen line burned in, each frame held for its shot timing (under 10 seconds in total, first line within one second), and the CTA end card on BOFU. Build it with the session's own video encoder from the schematic frames. It is a timing brief for the production team, not a finished video: label it "Schematic animatic" and never score it.
+
 - Schematics are never presented as finished creatives. If the user supplies a finished creative for a concept, label it "Supplied creative" and set `generated: true`.
