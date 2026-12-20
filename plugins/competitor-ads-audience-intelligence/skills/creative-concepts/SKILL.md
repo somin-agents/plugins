@@ -36,7 +36,7 @@ Draw one schematic per concept in the measured palette (paper, ink, accent, soft
 
 ## Output
 
-- `concepts.json` (schema in references) and `<key>.png` per concept.
+- `concepts.json` (schema in references) and one visual per concept, named by the concept key.
 - A contact sheet of all visuals: open it and check each visual against its hook before anything ships.
 
 ## Rules
