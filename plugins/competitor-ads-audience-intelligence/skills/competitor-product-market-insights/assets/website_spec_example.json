@@ -1,0 +1,41 @@
+{
+ "website": {
+  "vendors": [
+   {
+    "name": "Northwind",
+    "domain": "northwind.example",
+    "vertical": "m"
+   },
+   {
+    "name": "Contoso Ride",
+    "domain": "contoso-ride.example",
+    "vertical": "m",
+    "profile": "Contoso"
+   },
+   {
+    "name": "Fabrikam Mobility",
+    "domain": "fabrikam.example",
+    "vertical": "m"
+   },
+   {
+    "name": "Northwind Food",
+    "domain": "food.northwind.example",
+    "vertical": "f",
+    "profile": "Northwind"
+   },
+   {
+    "name": "Tailspin Eats",
+    "domain": "tailspin.example",
+    "vertical": "f"
+   },
+   {
+    "name": "Litware Delivery",
+    "domain": "litware.example",
+    "vertical": "f",
+    "profile": "Litware | Delivery"
+   }
+  ],
+  "home_market": "GL",
+  "read_date": "2026-10-28"
+ }
+}

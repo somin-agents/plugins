@@ -1,0 +1,504 @@
+
+<header class="top" id="top"><div class="in">
+  <div class="brand">__LOGO_IMG__<div><span>__TITLE__</span><small>__SUBTITLE__</small></div></div>
+  <div class="seg" id="viewSeg" role="group" aria-label="View"><button data-v="analytics">Product &amp; market insights</button><button data-v="marketing">Marketing</button></div>
+  <div class="seg" id="vertSeg" role="group" aria-label="Vertical"></div>
+</div></header>
+<div class="sub" id="sub"><div class="in">
+  <div class="mk" id="mkBar" role="group" aria-label="Market"></div>
+  <div class="ch" id="chBar"></div>
+  <button class="srcbtn" id="srcBtn">Sources &amp; scope</button>
+</div><div class="in" style="padding-top:0">
+  <div class="filt" id="filtBar"></div>
+</div></div>
+<style>
+:root{--new:#FFD43B;--new-soft:#FFFBEA;--new-ink:#0B1033;--new-line:#F5B800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--new:#FFD43B;--new-soft:#1E1E3A;--new-ink:#FFE587;--new-line:#FFD43B}}
+:root[data-theme="dark"]{--new:#FFD43B;--new-soft:#1E1E3A;--new-ink:#FFE587;--new-line:#FFD43B}
+.addz{margin:18px 0 0;border:2px dashed var(--new,#FFD43B);background:var(--new-soft,#FFFBEA);border-radius:var(--r);padding:16px 18px}
+.addz h2{color:var(--new-ink,#0B1033);margin:2px 0 4px}
+.addz .lede{color:var(--ink2)}
+.nbadge{display:inline-block;font:900 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--new,#FFD43B);color:#0B1033;padding:3px 9px;border-radius:6px}
+.addg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.addc{background:var(--surface);border:1px solid var(--new,#FFD43B);border-left:5px solid var(--new,#FFD43B);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.addc h3{font-size:14.5px}
+.addc p{margin:0;color:var(--ink2);font-size:13px}
+.addc .st{font:800 11px var(--display);color:var(--new-ink,#0B1033)}
+.segnew{box-shadow:none}
+
+.seg .nbadge{font-size:9px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.kpi.pk{border:2px solid var(--new-line,#F5B800);background:var(--surface);position:relative}
+.panel.pnew{border:2px solid var(--new-line,#F5B800);box-shadow:inset 6px 0 0 var(--new,#FFD43B)}
+.pv h1{color:var(--ink)}
+.addc.live{background:var(--new-soft,#FFFBEA)}
+.hb.gap{grid-template-columns:minmax(100px,170px) 1fr 40px 118px}
+.hb.gap.head{margin-bottom:2px}.hb.gap .tr{overflow:visible}
+.hb .mk{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--bar)}
+.hb.gap .gp{text-align:right;font:700 11.5px var(--display);color:var(--ink2);font-variant-numeric:tabular-nums}.hb.gap .gp.neg{color:var(--alert)}
+i.mk.key{position:relative;display:inline-block;width:3px;height:11px;vertical-align:-1px;margin:0 2px 0 6px}
+tr.momrow th.rh{font-size:11.5px;color:var(--ink2)}
+td.mom{background:var(--chip);color:var(--ink);font-weight:800}td.mom.up{background:var(--accent);color:var(--on-accent)}td.mom.dn{background:var(--accent-soft2);color:var(--ink2)}
+.grp.gweb{background:var(--new-soft,#FFFBEA);box-shadow:inset 0 0 0 1px var(--new-line,#F5B800)}
+.kpi.newk{border:2px solid var(--new-line,#F5B800)}
+dl.site .chips{display:flex;flex-wrap:wrap;gap:4px}dl.site .chip{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink2)}
+.sitepv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.sitepv img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);display:block}
+dl.site{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:8px 14px;margin:0;font-size:13px}dl.site dt{font-weight:700}dl.site dd{margin:0;color:var(--ink2)}
+.addz summary{cursor:pointer;font:800 13px var(--display);color:var(--new-ink,#0B1033);margin-top:10px}
+</style><main class="wrap" id="app"><div class="loading">Loading SOMIN posts and ads…</div></main>
+<div id="sheets"></div>
+<dialog id="scope"><div class="dh"><b style="font-family:var(--display)">Sources &amp; scope</b><button class="pill" onclick="document.getElementById('scope').close()">Close</button></div><div class="db" id="scopeBody"></div></dialog>
+
+<script>
+// Everything run-specific (brand, markets, verticals, months, windows, scope text) arrives in data/meta.json as M.cfg.
+let CFG,BR,MKS,MKN,VN,VK,VMAIN,ORG,PAID,MONTHS,MLAB,NM,EPOCH,EPY,LFL;
+const RAMP=["#3D5A80","#E0A458","#7A6C9E","#4F9DA6","#B5838D","#8D9440","#C17C3A","#5B8E7D","#9A7AA0","#6C8CA8","#A3826B","#5E6B78","#C49A2C","#7D9D5B"];
+const S={view:"analytics",vert:"all",mk:"ALL",period:"90",off:"all",seg:"all",pt:new Set(),stories:false,ch:{}};
+let PKEY=[],QKEY=[],M,R=[],P={},LIST,OF,PF,thumbs={},texts={},color={},P0,P1,MSTART=[];
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const dayOf=s=>Math.round((Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))-EPOCH)/864e5);
+const dstr=d=>{const x=new Date(EPOCH+d*864e5);return x.getUTCDate()+" "+x.toLocaleString("en-GB",{month:"short",timeZone:"UTC"})+(x.getUTCFullYear()!==EPY?" "+String(x.getUTCFullYear()).slice(2):"")};
+
+async function load(){
+  const j=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+  M=await j("data/meta.json");
+  CFG=M.cfg;BR=CFG.brand;MKS=CFG.markets.map(m=>m.code);MKN=Object.fromEntries(CFG.markets.map(m=>[m.code,m.name]));MKN.ALL=CFG.region_label||"All markets";
+  VMAIN=CFG.verticals.map(v=>v.key);VK=[...VMAIN,"o"];VN=Object.fromEntries(CFG.verticals.map(v=>[v.key,v.label]));VN.all="All verticals";
+  ORG=CFG.organic;PAID=CFG.paid;MONTHS=CFG.months;NM=MONTHS.length;EPY=CFG.epoch_y;EPOCH=Date.UTC(EPY,0,1);LFL=new Set(CFG.lfl_exclude||[]);
+  MLAB=MONTHS.map(m=>{const [y,mm]=m.split("-");return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mm-1]+" "+y.slice(2)});
+  S.ch=Object.fromEntries([...ORG,...PAID].map(c=>[c,true]));S.ch.Website=false;S.vert=CFG.default_vertical||(VMAIN.length===1?VMAIN[0]:"all");
+  P=M.prof;LIST=M.lists;OF=M.offers;PF=M.pf;
+  MSTART=[...MONTHS,CFG.month_end].map(m=>dayOf(m+"-01"));
+  const parts=await Promise.all(MKS.map(m=>j(`data/c_${m}.json`).then(c=>[m,c])));
+  for(const [mk,c] of parts){const n=c.id.length;
+    for(let i=0;i<n;i++){const d=c.d[i];let mi=-1;if(d>=MSTART[0]&&d<MSTART[NM]){for(let k=0;k<NM;k++)if(d<MSTART[k+1]){mi=k;break}}
+      if(c.src[i]===1&&c.ph[i])mi=-1;
+      R.push({id:c.id[i],pid:c.pid[i],mk,paid:c.src[i]===1,plat:LIST.plat[c.plat[i]],d,end:c.end[i],ph:c.ph[i],m:c.m[i],v:VK[c.v[i]],fu:c.fu[i],of:c.of[i],pf:c.pf[i],gs:c.gs[i],nc:c.nc[i],
+        pt:c.pt[i],need:c.need[i],perk:c.perk[i],prod:c.prod[i],ct:c.ct[i],tone:c.tone[i],aud:c.aud[i],occ:c.occ[i],la:c.la[i],cta:LIST.cta[c.cta[i]],code:c.code[i],th:c.th[i],vid:c.vid[i],
+        l:c.l[i],c:c.c[i],s:c.s[i],col:c.col[i]>=0?mk+c.col[i]:"",sh:c.sh[i],mi})}}
+  const W=await fetch("data/w.json").then(r=>r.ok?r.json():null).catch(()=>null);
+  if(W){const pm=new Map(),qm=new Map();LIST.perk.forEach((s,i)=>{if(!pm.has(s))pm.set(s,i)});LIST.prod.forEach((s,i)=>{if(!qm.has(s))qm.set(s,i)});
+    const add=(arr,mp,s)=>{if(!mp.has(s)){mp.set(s,arr.length);arr.push(s)}return mp.get(s)};
+    for(const w of W.rows){const d=w.d;let mi=-1;if(d>=MSTART[0]&&d<MSTART[NM]){for(let k=0;k<NM;k++)if(d<MSTART[k+1]){mi=k;break}}
+      R.push({id:w.id,pid:w.pid,mk:w.mk,paid:false,web:true,snap:w.snap,url:w.url,pv:w.pv,plat:"Website",d,end:d,ph:0,m:0,v:w.v,fu:w.fu,of:w.of,pf:w.pf,gs:w.gs,nc:w.nc,
+        pt:w.pt,need:w.need,perk:w.perk.map(x=>add(LIST.perk,pm,x)),prod:w.prod.map(x=>add(LIST.prod,qm,x)),ct:w.ct,tone:[],aud:w.aud,occ:[],la:w.la,cta:w.cta,code:"",th:0,vid:0,l:0,c:0,s:0,col:"",sh:"WEB",mi})}
+    if(W.scope)CFG.scope.push(W.scope);CFG.web_read=W.read||""}
+  NB=CFG.new_note?`<span class="nbadge">New</span>`:"";
+  const canon=s=>s.toLowerCase().replace(/[^\p{L}\p{N}%฿₱$ ]/gu," ").replace(/\s+/g," ").trim();
+  const ck=list=>{const first={};return list.map((s,i)=>{const k=canon(s);if(!(k in first))first[k]=i;return first[k]})};
+  PKEY=ck(LIST.perk);QKEY=ck(LIST.prod);
+  const names=[...new Set(Object.values(P).filter(p=>!p.focal).map(p=>p.name))].sort();
+  names.forEach((n,i)=>color[n]=RAMP[i%RAMP.length]);
+  try{const h=location.hash.slice(1).split("-");if(["marketing","analytics"].includes(h[0]))S.view=h[0];if([...VMAIN,"all"].includes(h[1]))S.vert=h[1];if(h[2]&&(MKS.includes(h[2])||h[2]==="ALL"))S.mk=h[2];if(h[3]==="12")S.period="12"}catch(e){}
+  controls();render();scopeDialog();loadExtra();
+}
+const col=p=>p.focal?"var(--accent)":color[p.name];
+const label=p=>S.mk==="ALL"?`${p.name} (${p.mk})`:p.name;
+function setPeriod(){[P0,P1]=S.period==="90"?CFG.w_recent:CFG.w_full}
+const inPeriod=r=>r.paid?r.end>=P0&&(r.ph||r.d<=P1):(r.d>=P0&&r.d<=P1);
+const adays=(r,a,b)=>{if(!r.paid||r.ph)return 0;const s=Math.max(r.d,a),e=Math.min(r.end,b);return e>=s?e-s+1:0};
+const metric=r=>r.paid?adays(r,P0,P1):r.m;
+const passF=r=>(S.off==="all"||(S.off==="goods"?r.gs&1:r.gs&2))&&(S.seg==="all"||(S.seg==="b2c"?r.nc&1:r.nc&2))&&(!S.pt.size||r.pt.some(i=>S.pt.has(i)));
+const inScope=(r,mk=S.mk,v=S.vert)=>(mk==="ALL"||r.mk===mk)&&(v==="all"||r.v===v)&&S.ch[r.plat]&&passF(r)&&inPeriod(r);
+const inTrend=(r,mk=S.mk,v=S.vert)=>r.mi>=0&&(mk==="ALL"||r.mk===mk)&&(v==="all"||r.v===v)&&S.ch[r.plat]&&passF(r)&&(S.stories||!LFL.has(r.plat));
+
+function controls(){
+  const vs=document.getElementById("viewSeg"),ve=document.getElementById("vertSeg"),mb=document.getElementById("mkBar"),cb=document.getElementById("chBar");
+  vs.onclick=e=>{const b=e.target.closest("button");if(b){S.view=b.dataset.v;render()}};
+  ve.innerHTML=[...CFG.verticals.map(v=>`<button data-v="${v.key}">${esc(v.label)}</button>`),`<button data-v="all">All</button>`].join("");
+  if(VMAIN.length<2)ve.hidden=true;
+  ve.onclick=e=>{const b=e.target.closest("button");if(b){S.vert=b.dataset.v;render()}};
+  mb.innerHTML=["ALL",...MKS].map(m=>`<button data-m="${m}">${m==="ALL"?"Regional":m}</button>`).join("");
+  mb.onclick=e=>{const b=e.target.closest("button");if(b){S.mk=b.dataset.m;render()}};
+  const box=c=>`<label><input type="checkbox" id="ch-${c.replace(/ /g,"_")}" data-c="${c}" ${S.ch[c]?"checked":""}>${c}</label>`;
+  cb.innerHTML=(PAID.length?`<div class="grp"><label class="head"><input type="checkbox" id="g-paid" data-g="paid" checked>Paid media</label>${PAID.map(box).join("")}</div>`:"")+
+   `<div class="grp"><label class="head"><input type="checkbox" id="g-org" data-g="org" checked>Organic</label>${ORG.map(box).join("")}</div>`+
+   (R.some(r=>r.web)?`<div class="grp gweb"><label class="head"><input type="checkbox" id="ch-Website" data-c="Website" ${S.ch.Website?"checked":""}>Website</label>${NB}</div>`:"");
+  cb.onchange=e=>{const t=e.target;if(t.dataset.g)(t.dataset.g==="paid"?PAID:ORG).forEach(c=>S.ch[c]=t.checked);else S.ch[t.dataset.c]=t.checked;syncCh();render()};
+  const fb=document.getElementById("filtBar");
+  const pills=(id,opts)=>`<span class="pills" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</span>`;
+  fb.innerHTML=`<span class="fl2"><b>Period</b>${pills("fPer",[["90",esc(CFG.recent_label)],["12",esc(CFG.full_label)]])}</span>
+   <span class="fl2"><b>Offering</b>${pills("fOff",[["all","All"],["goods","Products"],["services","Services"]])}</span>
+   <span class="fl2"><b>Segment</b>${pills("fSeg",[["all","All"],["b2c","B2C"],["b2b","B2B"]])}</span>
+   <span class="fl2"><b>Incentive</b><span class="dd"><button id="ptBtn" aria-haspopup="true">All incentive types</button><div class="menu" id="ptMenu" hidden>${LIST.pt.map((n,i)=>`<label><input type="checkbox" id="pt-${i}" data-i="${i}">${esc(n)}</label>`).join("")}<div class="row"><button class="pill" style="background:var(--chip)" id="ptClear">Clear</button><button class="pill" style="background:var(--accent);color:var(--on-accent)" id="ptDone">Done</button></div></div></span></span>`;
+  const bindP=(id,key)=>{document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(b){S[key]=b.dataset.v;render()}}};
+  bindP("fPer","period");bindP("fOff","off");bindP("fSeg","seg");
+  const menu=document.getElementById("ptMenu");
+  document.getElementById("ptBtn").onclick=()=>{menu.hidden=!menu.hidden};
+  menu.onchange=e=>{const i=+e.target.dataset.i;e.target.checked?S.pt.add(i):S.pt.delete(i)};
+  document.getElementById("ptClear").onclick=()=>{S.pt.clear();menu.querySelectorAll("input").forEach(x=>x.checked=false)};
+  document.getElementById("ptDone").onclick=()=>{menu.hidden=true;render()};
+  document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".dd")){menu.hidden=true;render()}});
+  document.getElementById("srcBtn").onclick=()=>document.getElementById("scope").showModal();
+  const setH=()=>document.documentElement.style.setProperty("--toph",document.getElementById("top").offsetHeight+"px");
+  setH();addEventListener("resize",setH);
+}
+function syncCh(){
+  for(const c of [...ORG,...PAID]){const el=document.getElementById("ch-"+c.replace(/ /g,"_"));if(el)el.checked=S.ch[c]}
+  const gp=document.getElementById("g-paid"),go=document.getElementById("g-org");
+  if(gp){gp.checked=PAID.some(c=>S.ch[c]);gp.indeterminate=PAID.some(c=>S.ch[c])&&!PAID.every(c=>S.ch[c])}
+  go.checked=ORG.some(c=>S.ch[c]);go.indeterminate=ORG.some(c=>S.ch[c])&&!ORG.every(c=>S.ch[c]);
+}
+function render(){
+  setPeriod();
+  const press=(sel,attr,val)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
+  press("#viewSeg button","v",S.view);press("#vertSeg button","v",S.vert);press("#mkBar button","m",S.mk);
+  press("#fPer button","v",S.period);press("#fOff button","v",S.off);press("#fSeg button","v",S.seg);
+  document.getElementById("ptBtn").textContent=S.pt.size?`Incentive: ${S.pt.size} selected`:"All incentive types";
+  try{history.replaceState(null,"","#"+[S.view,S.vert,S.mk,S.period].join("-"))}catch(e){}
+  const app=document.getElementById("app");
+  app.innerHTML=S.view==="analytics"?analytics():marketing();
+  wire(app);
+}
+function agg(rs){const by={};
+  for(const r of rs){const o=by[r.pid]||(by[r.pid]={pid:r.pid,org:0,eng:0,ads:0,ad:0,live:0,newAds:0,web:0,rs:[]});o.rs.push(r);
+    if(r.paid){o.ads++;o.ad+=metric(r);if(r.end>=P1-2)o.live++;if(!r.ph&&r.d>=P0)o.newAds++}else if(r.web)o.web++;else{o.org++;o.eng+=r.m}}
+  return Object.values(by)}
+function topOf(rs,key,names){const c=new Array(names.length).fill(0);for(const r of rs)for(let i=0;i<names.length;i++)if(r[key]>>i&1)c[i]++;let bi=-1,bv=0;c.forEach((v,i)=>{if(v>bv){bv=v;bi=i}});return bi<0?"":names[bi]}
+const REG=[];const reg=(title,rs,sub)=>{REG.push({title,rs,sub});return REG.length-1};
+function wire(root){
+  root.querySelectorAll("[data-ev]").forEach(el=>{el.onclick=()=>{const e=REG[+el.dataset.ev];plate(e.title,e.rs,e.sub)}});
+  root.querySelectorAll("[data-adv]").forEach(el=>{el.onclick=()=>adv(+el.dataset.adv)});
+  root.querySelectorAll("[data-go]").forEach(el=>{el.onclick=()=>{const [v,mk]=el.dataset.go.split("|");if(v)S.vert=v;if(mk)S.mk=mk;render();scrollTo({top:0})}});
+  root.querySelectorAll("[data-ids]").forEach(el=>{el.onclick=()=>{const ids=new Set(el.dataset.ids.split(",").map(Number));plate(el.dataset.t||"Evidence",R.filter(r=>ids.has(r.id)),el.dataset.s||"")}});
+  root.querySelectorAll("[data-big]").forEach(el=>{el.onclick=()=>bigImage(el.dataset.big,el.dataset.cap||"")});
+  root.querySelectorAll("img[data-th]").forEach(fillThumb);
+  root.querySelectorAll("[data-tx]").forEach(fillText);
+}
+// ---------- website channel, needs gap, momentum row, mentions, site profiles (NEW tags shown when cfg.new_note is set) ----------
+let MN=null,SITES=null;
+let NB="";
+function loadExtra(){const j=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  return Promise.all([j("data/mn.json"),j("data/sites.json")]).then(([a,c])=>{if(a)MN={ents:a.ents,ix:a.m};SITES=c;render()})}
+const isOrg=r=>!r.paid&&!r.web;
+const scopeNP=r=>(S.mk==="ALL"||r.mk===S.mk)&&(S.vert==="all"||r.v===S.vert)&&S.ch[r.plat]&&passF(r)&&!r.ph;
+// competitor change vs the previous 90 days, like-for-like on organic posts
+function momentum(key,n){
+  const [a1,b1]=CFG.w_recent,a0=a1-(b1-a1+1);
+  const base=R.filter(r=>scopeNP(r)&&isOrg(r)&&!P[r.pid].focal&&!P[r.pid].regulator&&!LFL.has(r.plat));
+  const cur=base.filter(r=>r.d>=a1&&r.d<=b1),prev=base.filter(r=>r.d>=a0&&r.d<a1);
+  return [...Array(n).keys()].map(i=>({c:cur.filter(r=>r[key]>>i&1),p:prev.filter(r=>r[key]>>i&1)}));
+}
+function momRow(key,names,used){
+  if(S.period!=="90")return "";const mo=momentum(key,names.length);
+  return `<tr class="momrow"><th class="rh">${NB} Rivals' organic change vs prior 90 days</th>`+used.map(i=>{const {c,p}=mo[i];
+    if(p.length<8)return `<td class="z" title="Too little history">·</td>`;const ch=Math.round(100*(c.length-p.length)/p.length);
+    return `<td data-ev="${reg(`${names[i]} · competitor organic posts, last 90 days`,c)}" class="mom ${ch>=25?"up":ch<=-25?"dn":""}" title="${c.length} vs ${p.length} posts">${ch>0?"+":""}${ch}%</td>`}).join("")+`</tr>`;
+}
+// bars with the focal brand's own share next to rivals'
+function gapBars(rs,key,list,k,color,title){
+  const c={};for(const r of rs)for(const i of r[key])(c[i]=c[i]||[]).push(r);
+  const items=Object.entries(c).sort((a,b)=>b[1].length-a[1].length).slice(0,k);
+  if(!items.length)return `<p class="small">Nothing tagged in this view.</p>`;
+  const me=rs.filter(r=>P[r.pid].focal),co=rs.filter(r=>!P[r.pid].focal&&!P[r.pid].regulator);
+  return `<div class="hb gap head"><span></span><span class="small">share of content in view · <i class="mk key"></i> ${esc(BR)}'s own share</span><span></span><span class="small" style="text-align:right">${esc(BR)} vs rivals</span></div>`+
+   items.map(([i,x])=>{i=+i;const ms=me.length?pct(me.filter(r=>r[key].includes(i)).length,me.length):null,cs=pct(co.filter(r=>r[key].includes(i)).length,co.length);
+    return `<div class="hb gap click" data-ev="${reg(title({n:list[i]}),x)}"><span class="n" title="${esc(list[i])}">${esc(list[i])}</span><div class="tr"><div class="fl" style="width:${pct(x.length,rs.length)}%;background:${color}"></div>${ms!=null?`<i class="mk" style="left:calc(${Math.min(ms,99)}% - 1px)"></i>`:""}</div><span class="vl">${pct(x.length,rs.length)}%</span><span class="gp ${ms!=null&&ms<cs-4?"neg":""}">${ms==null?"–":`${ms}% vs ${cs}%`}</span></div>`}).join("")+
+   (me.length<10?`<p class="small">${esc(BR)} has ${me.length} items in this view, so its share is indicative.</p>`:"");
+}
+// who names whom
+function mentionsPanel(rs){
+  if(!MN)return "";
+  const ms=rs.filter(r=>MN.ix[r.id]),by={},ent={};
+  for(const r of ms){const a=label(P[r.pid]);for(const e of MN.ix[r.id]){((by[a]=by[a]||{})[e]=by[a][e]||[]).push(r);ent[e]=(ent[e]||0)+1}}
+  const cols=Object.entries(ent).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>+x[0]);
+  const rws=Object.entries(by).map(([a,o])=>[a,o,Object.values(o).reduce((s,x)=>s+x.length,0)]).sort((a,b)=>b[2]-a[2]).slice(0,14);
+  if(!rws.length)return "";
+  const mx=Math.max(1,...rws.flatMap(([,o])=>cols.map(c=>(o[c]||[]).length)));const kind={brand:"competitor",partner:"tech partner",body:"industry body or standard"};
+  return `<section class="panel full pnew"><h2>${NB} Companies named in content, by advertiser</h2><p class="note">Which competitors, tech partners and industry bodies each advertiser names in its posts and ads, for the vertical, channels and period in view. Captions are truncated in SOMIN, so counts are a lower bound. Click a cell for the content.</p><div class="scroll"><table class="heat"><thead><tr><th></th>${cols.map(c=>`<th title="${esc(kind[MN.ents[c][1]])}">${esc(MN.ents[c][0])}</th>`).join("")}</tr></thead><tbody>${
+   rws.map(([a,o])=>`<tr><th class="rh">${esc(a)}</th>${cols.map(c=>{const x=o[c]||[];if(!x.length)return `<td class="z">·</td>`;const al=x.length/mx;
+    return `<td data-ev="${reg(a+" naming "+MN.ents[c][0],x)}" style="background:color-mix(in srgb,var(--accent) ${Math.round(12+al*88)}%,var(--chip));color:${al>.45?"var(--on-accent)":"var(--ink)"}">${x.length}</td>`}).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+}
+// website profile inside an advertiser's dashboard
+const CAPN={ai_content_generation:"AI content generation",ai_tutor_or_assistant:"AI tutor or assistant",ai_grading_or_feedback:"AI grading or feedback",ai_integrity_detection:"AI integrity detection",adaptive_learning:"Adaptive learning",analytics_dashboards:"Analytics dashboards",skills_or_competency_mapping:"Skills mapping",certification_credentials:"Certificates",live_virtual_classroom:"Live virtual classroom",virtual_labs_sandboxes:"Virtual labs",assessment_exam_engine:"Exam engine",remote_proctoring:"Remote proctoring",authoring_tools:"Authoring",content_library_marketplace:"Content library",scheduling_timetabling:"Timetabling",research_compute_notebooks:"Research compute",mobile_app:"Mobile app",lti_lms_integration:"LTI / LMS integration",sso:"Single sign-on",api_open_platform:"Open API",white_label_branding:"White-label",multilingual:"Multilingual",accessibility_wcag:"WCAG accessibility",gdpr_eu_hosting:"GDPR / EU hosting",iso27001_or_soc2:"ISO 27001 / SOC 2",on_premise_option:"On-premise"};
+function siteBlock(p){
+  if(!SITES)return "";const v=SITES.vendors.find(x=>x.profile_name===p.name||x.vendor===p.name);if(!v)return "";
+  const caps=Object.entries(v.caps||{}).filter(([,b])=>b===true).map(([k])=>CAPN[k]||k);
+  return `<section class="panel full pnew"><h2>${NB} On its website</h2><p class="note">What ${esc(v.vendor)}'s own homepage, product, pricing and security pages say, read on ${esc(SITES.checked)}. Tick the Website channel to count its pages and product updates in every chart above.</p>
+   <dl class="site"><dt>Main promise</dt><dd>${esc(v.positioning||"–")} <span class="tag">${esc(v.headline_theme||"")}</span></dd><dt>AI claims</dt><dd>${esc(v.ai_claims||"–")}</dd>
+   <dt>Pricing</dt><dd>${esc(v.pricing&&v.pricing.model||"–")}${v.pricing&&v.pricing.from?` · ${esc(v.pricing.from)}`:""}</dd><dt>Main call to action</dt><dd>${esc(v.primary_cta||"–")}</dd>
+   <dt>Proof point</dt><dd>${esc(v.proof||"–")}</dd><dt>Capabilities claimed</dt><dd><div class="chips">${caps.map(c=>`<span class="chip">${esc(c)}</span>`).join("")||"–"}</div></dd>
+   ${(v.pv||[]).length?`<dt>Previews</dt><dd><div class="sitepv">${v.pv.map(([x,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="w/${x}.jpg" loading="lazy" alt="${esc(v.vendor)} website page ${i+1}"></a>`).join("")}</div></dd>`:""}<dt>Pages read</dt><dd>${(v.pages||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))}</a>`).join(" · ")}</dd></dl></section>`;
+}
+
+// ---------- charts ----------
+function heatRows(title,note,rows,opts={}){ // rows: [{label,dot,cells:[{n,share,rs}],total}]
+  const max=Math.max(1e-9,...rows.flatMap(r=>r.cells.map(c=>opts.share?c.share:c.n)));
+  let t=`<section class="panel full"><h2>${title}</h2><p class="note">${note}</p><div class="scroll"><table class="heat"><thead><tr><th></th>${(opts.cols||MLAB).map(m=>`<th>${m}</th>`).join("")}</tr></thead><tbody>`;
+  for(const r of rows){t+=`<tr><th class="rh">${r.dot?`<span class="dot" style="background:${r.dot}"></span>`:""}${esc(r.label)}</th>`+r.cells.map((c,i)=>{const v=opts.share?c.share:c.n;if(!c.n)return `<td class="z">·</td>`;const a=v/max;
+    return `<td data-ev="${reg(`${r.label} · ${(opts.cols||MLAB)[i]}`,c.rs)}" style="background:color-mix(in srgb,var(--accent) ${Math.round(Math.sqrt(a)*85)}%,var(--chip));color:${a>.3?"var(--on-accent)":"var(--ink)"}" title="${c.n} items">${opts.share?Math.round(c.share*100)+"%":c.n}</td>`}).join("")+"</tr>"}
+  return t+`</tbody></table></div>${opts.foot||""}</section>`;
+}
+function monthly(rs){const b=MONTHS.map(()=>[]);for(const r of rs)if(r.mi>=0)b[r.mi].push(r);return b}
+function bitTrend(rs,key,names,minN=10){const bm=monthly(rs);
+  return names.map((n,i)=>{const cells=bm.map(x=>{const hit=x.filter(r=>r[key]>>i&1);return {n:hit.length,share:x.length?hit.length/x.length:0,rs:hit}});return {label:n,cells,total:cells.reduce((s,c)=>s+c.n,0)}}).filter(r=>r.total>=minN).sort((a,b)=>b.total-a.total)}
+function idxTrend(rs,key,list,minN=10,k=14){const bm=monthly(rs);
+  return list.map((n,i)=>{const cells=bm.map(x=>{const hit=x.filter(r=>r[key].includes(i));return {n:hit.length,share:x.length?hit.length/x.length:0,rs:hit}});return {label:n,cells,total:cells.reduce((s,c)=>s+c.n,0)}}).filter(r=>r.total>=minN).sort((a,b)=>b.total-a.total).slice(0,k)}
+function activityChart(rs){
+  const bm=monthly(rs);const org=bm.map(x=>x.filter(isOrg)),ads=bm.map(x=>x.filter(r=>r.paid));
+  const og=org.map(x=>x.filter(r=>P[r.pid].focal).length),oc=org.map(x=>x.length),ag=ads.map(x=>x.filter(r=>P[r.pid].focal).length),ac=ads.map(x=>x.length);
+  const paidAll=rs.filter(r=>r.paid&&!r.ph);
+  const share=MONTHS.map((m,i)=>{const a=MSTART[i],b=MSTART[i+1]-1;let t=0,g=0;for(const r of paidAll){const x=adays(r,a,b);t+=x;if(P[r.pid].focal)g+=x}return t>200?g/t:null});
+  const mx=Math.max(1,...oc,...ac);const W=760,H=210,x0=44,step=(W-x0-10)/NM,bw=Math.max(4,Math.min(24,step/2-3));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly activity"><g style="font-family:var(--body)" font-size="10" fill="var(--ink3)">`;
+  for(let i=0;i<NM;i++){const x=x0+i*step;const h1=oc[i]/mx*140,h1g=og[i]/mx*140,h2=ac[i]/mx*140,h2g=ag[i]/mx*140;
+    s+=`<rect x="${x}" y="${160-h1}" width="${bw}" height="${h1}" rx="3" fill="var(--chip)" stroke="var(--line)" data-ev="${reg(`Organic posts · ${MLAB[i]}`,org[i])}" style="cursor:pointer"><title>${oc[i]} organic posts (${og[i]} ${esc(BR)})</title></rect>
+     <rect x="${x}" y="${160-h1g}" width="${bw}" height="${h1g}" rx="3" fill="var(--accent)" pointer-events="none"/>
+     <rect x="${x+bw+2}" y="${160-h2}" width="${bw}" height="${h2}" rx="3" fill="var(--hi-soft)" stroke="var(--hi)" data-ev="${reg(`New ads · ${MLAB[i]}`,ads[i])}" style="cursor:pointer"><title>${ac[i]} new ads (${ag[i]} ${esc(BR)})</title></rect>
+     <rect x="${x+bw+2}" y="${160-h2g}" width="${bw}" height="${h2g}" rx="3" fill="var(--hi)" pointer-events="none"/>
+     <text x="${x+bw}" y="176" text-anchor="middle">${NM>14&&i%2?"":MLAB[i]}</text>`}
+  const pts=share.map((v,i)=>v==null?null:[x0+i*step+bw,160-v*140]).filter(Boolean);
+  if(pts.length>1)s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--ink)"/>`).join("");
+  s+=`<line x1="${x0-4}" x2="${W-6}" y1="160.5" y2="160.5" stroke="var(--line)"/><text x="${x0-6}" y="24" text-anchor="end">${mx}</text><text x="${x0-6}" y="163" text-anchor="end">0</text></g></svg>`;
+  return s+`<div class="legend2"><span><i style="background:var(--accent)"></i>${esc(BR)} organic posts</span><span><i style="background:var(--chip);border:1px solid var(--line)"></i>competitor organic posts</span><span><i style="background:var(--hi)"></i>${esc(BR)} new ads</span><span><i style="background:var(--hi-soft);border:1px solid var(--hi)"></i>competitor new ads</span><span><i style="background:var(--ink);height:3px"></i>${esc(BR)} share of ad-days (0–100%, months with enough ads)</span></div>`;
+}
+function firstSeen(rs){
+  const pf={},acc=new Map();
+  for(const r of rs){if(r.d<-400)continue;pf[r.pid]=Math.min(pf[r.pid]??1e9,r.d);
+    for(const [k,arr,kl] of [["Offer",r.perk,PKEY],["Product",r.prod,QKEY]])for(const i of arr){const key=r.pid+"|"+k+"|"+kl[i];let a=acc.get(key);if(!a){a={pid:r.pid,kind:k,i:kl[i],first:r.d,last:r.d,rs:[]};acc.set(key,a)}a.rs.push(r);if(r.d<a.first)a.first=r.d;if(r.d>a.last)a.last=r.d}}
+  const since=dayOf(CFG.new_since);
+  return [...acc.values()].filter(a=>a.first>=since&&a.rs.length>=3&&a.first-pf[a.pid]>=60).sort((a,b)=>b.first-a.first||b.rs.length-a.rs.length);
+}
+function fsTable(list,limit=40,showBrand=true){
+  if(!list.length)return `<p class="small">Nothing first appeared since ${esc(CFG.new_since_text)} in this view.</p>`;
+  if(S.fsSort==="n")list=list.slice().sort((a,b)=>b.rs.length-a.rs.length||b.first-a.first);
+  return `<div class="scroll"><table class="lb fs" style="min-width:700px"><caption style="caption-side:top;text-align:right;padding-bottom:6px"><span class="pills"><button aria-pressed="${S.fsSort!=="n"}" onclick="S.fsSort='d';render()">Newest first</button><button aria-pressed="${S.fsSort==="n"}" onclick="S.fsSort='n';render()">Most items first</button></span></caption><thead><tr><th>First seen</th>${showBrand?"<th>Advertiser</th>":""}<th>Type</th><th>Offer or product, as written</th><th>Items</th><th>Last seen</th></tr></thead><tbody>`+
+   list.slice(0,limit).map(a=>{const p=P[a.pid];const name=a.kind==="Offer"?LIST.perk[a.i]:LIST.prod[a.i];return `<tr class="row ${p.focal?"focal":""}" data-ev="${reg(`${label(p)} · ${a.kind.toLowerCase()} · ${name}`,a.rs,`First seen ${dstr(a.first)}, last seen ${dstr(a.last)}.`)}"><td>${dstr(a.first)}</td>${showBrand?`<td><span class="dot" style="background:${col(p)}"></span>${esc(label(p))}</td>`:""}<td>${a.kind}</td><td class="t">${esc(name)}</td><td>${a.rs.length}</td><td>${dstr(a.last)}</td></tr>`}).join("")+`</tbody></table></div>${list.length>limit?`<p class="small">Showing the ${limit} newest of ${list.length}.</p>`:""}`;
+}
+function bars(items,tot,c,title){return items.length?items.map(o=>`<div class="hb click" data-ev="${reg(title(o),o.x)}"><span class="n" title="${esc(o.n)}">${esc(o.n)}</span><div class="tr"><div class="fl" style="width:${pct(o.x.length,tot)}%;background:${c}"></div></div><span class="vl">${pct(o.x.length,tot)}%</span></div>`).join(""):`<p class="small">Nothing tagged in this view.</p>`}
+const byIdx=(rs,key,list,k)=>{const c={};for(const r of rs)for(const i of r[key])(c[i]=c[i]||[]).push(r);return Object.entries(c).sort((a,b)=>b[1].length-a[1].length).slice(0,k).map(([i,x])=>({n:list[i],x}))};
+// ---------- analytics ----------
+function analytics(){
+  REG.length=0;
+  const rs=R.filter(r=>inScope(r));const b=agg(rs);
+  const paid=rs.filter(r=>r.paid),org=rs.filter(isOrg),web=rs.filter(r=>r.web);
+  const ad=paid.reduce((s,r)=>s+metric(r),0),gad=paid.filter(r=>P[r.pid].focal).reduce((s,r)=>s+metric(r),0);
+  const en=org.reduce((s,r)=>s+r.m,0),gen=org.filter(r=>P[r.pid].focal).reduce((s,r)=>s+r.m,0);
+  const where=S.mk==="ALL"?`across ${MKS.length} markets`:"in "+MKN[S.mk];
+  const noP=!PAID.some(c=>S.ch[c]),noO=!ORG.some(c=>S.ch[c]);
+  const per=S.period==="90"?CFG.recent_text:CFG.full_text;
+  const fl=[S.off!=="all"?(S.off==="goods"?"products":"services"):"",S.seg!=="all"?S.seg.toUpperCase():"",S.pt.size?[...S.pt].map(i=>LIST.pt[i]).join(", "):""].filter(Boolean);
+  let h=`<p class="eyebrow" style="margin-top:24px">${S.mk==="ALL"?"Regional view":"Market dive-in · "+MKN[S.mk]} · ${VN[S.vert]} · ${per}</p>
+  <h1>${VN[S.vert]} ${where}</h1>
+  <p class="lede">Computed from the posts and ads SOMIN collected${S.ch.Website?", plus competitor websites":""}. ${CFG.new_note?`Modules and columns tagged ${NB} ${esc(CFG.new_note)}. `:""}Click any insight, bar, cell or row to open the content behind it, or click an advertiser to open its dashboard.${fl.length?` <b>Filtered to ${esc(fl.join(" · "))}.</b>`:""}</p>
+  <div class="kpis">
+   <div class="kpi g"><div class="v">${noP?"–":pct(gad,ad)+"%"}</div><div class="l">${esc(BR)} share of paid ad-days</div></div>
+   <div class="kpi g"><div class="v">${noO?"–":pct(gen,en)+"%"}</div><div class="l">${esc(BR)} share of organic interactions</div></div>
+   <div class="kpi click" data-ev="${reg("All ads in view",paid)}"><div class="v">${fmt(paid.length)}</div><div class="l">ads live in the period</div></div>
+   <div class="kpi click" data-ev="${reg("New competitor ads",paid.filter(r=>!r.ph&&r.d>=P0&&!P[r.pid].focal))}"><div class="v">${fmt(paid.filter(r=>!r.ph&&r.d>=P0&&!P[r.pid].focal).length)}</div><div class="l">new competitor ads</div></div>
+   <div class="kpi click" data-ev="${reg("All organic posts in view",org)}"><div class="v">${fmt(org.length)}</div><div class="l">organic posts</div></div>
+   <div class="kpi"><div class="v">${fmt(en)}</div><div class="l">organic interactions</div></div>${S.ch.Website?`<div class="kpi click newk" data-ev="${reg("Website pages and product updates",web)}"><div class="v">${fmt(web.length)}</div><div class="l">${NB} website pages and product updates</div></div>`:""}</div>`;
+  const ins=(S.period==="90"?M.ins90:M.ins12).filter(i=>i.mk===S.mk&&i.v===S.vert);
+  h+=`<section class="full"><h2>${S.period==="90"?"What changed in the "+esc(CFG.recent_label.toLowerCase()):"What changed over the "+esc(CFG.full_label.toLowerCase().replace(/^last /,"last "))}</h2><p class="note">Generated from all content in this market and vertical, before the offering, segment and incentive filters. Each card opens its posts and ads.${S.period==="12"&&CFG.lfl_note?" "+esc(CFG.lfl_note):""}</p><div class="ins">`+
+   (ins.map(i=>{const off=(i.src==="paid"&&noP)||(i.src==="organic"&&noO);
+     return `<button class="icard ${off?"off":""}" data-ids="${i.ev.join(",")}" data-t="${esc(i.head.replace(/\*\*/g,""))}" data-s="${esc(i.body)}"><div class="hd">${md(i.head)}</div><div class="bd">${md(i.body)}</div>
+      <div class="ft"><span class="tag ${i.src==="paid"?"s":i.src==="organic"?"g":""}">${i.src||"paid + organic"}</span><span class="tag">${i.kind.replace("-"," ")}</span><span class="open">${i.ev.length} pieces of content →</span></div></button>`}).join("")||`<p class="small">No insight met the evidence threshold here.</p>`)+`</div></section>`;
+  // advertisers
+  const tot=ad||1;b.sort((x,y)=>(y.ad+y.eng/50)-(x.ad+x.eng/50));
+  h+=`<section class="panel full"><h2>Advertisers</h2><p class="note">Click a row for that advertiser's dashboard: products, offers, incentives, customer needs, content types, formats, monthly trends and its content.</p><div class="scroll"><table class="lb"><thead><tr>
+   <th>Advertiser</th><th>Organic posts</th><th>Interactions</th><th>Per post</th>${S.ch.Website?`<th>${NB} Website items</th>`:""}<th>Ads</th><th>New ads</th><th>Live now</th><th>Ad-days</th><th>Ad-day share</th><th>Top offer</th><th>Top product</th></tr></thead><tbody>`+
+   b.map(o=>{const p=P[o.pid];return `<tr class="row ${p.focal?"focal":""}" data-adv="${o.pid}"><td><span class="dot" style="background:${col(p)}"></span>${esc(label(p))}${p.regulator?' <span class="tag">regulator</span>':""}</td>
+    <td>${fmt(o.org)}</td><td>${fmt(o.eng)}</td><td>${o.org?fmt(o.eng/o.org):"–"}</td>${S.ch.Website?`<td>${fmt(o.web)}</td>`:""}<td>${fmt(o.ads)}</td><td>${fmt(o.newAds)}</td><td>${fmt(o.live)}</td><td>${fmt(o.ad)}</td>
+    <td>${pct(o.ad,tot)}%<span class="mini" style="width:${pct(o.ad,tot)*0.6}px"></span></td><td class="t">${esc(topOf(o.rs,"of",OF))}</td><td class="t">${esc(topOf(o.rs,"pf",PF))}</td></tr>`}).join("")+`</tbody></table></div></section>`;
+  const sbars=(key,unit)=>{const T=b.reduce((s,o)=>s+o[key],0);return b.filter(o=>o[key]>0).sort((a,c)=>c[key]-a[key]).slice(0,14).map(o=>{const p=P[o.pid];
+    return `<div class="hb click" data-ev="${reg(`${label(p)} · ${unit==="ad-days"?"ads":"organic posts"}`,o.rs.filter(r=>unit==="ad-days"?r.paid:isOrg(r)))}"><span class="n" title="${esc(label(p))}">${esc(label(p))}</span><div class="tr"><div class="fl" style="width:${pct(o[key],T)}%;background:${col(p)}"></div></div><span class="vl">${pct(o[key],T)}%</span></div>`}).join("")||`<p class="small">No ${unit==="ad-days"?"paid":"organic"} channels selected.</p>`};
+  h+=`<div class="grid2"><section class="panel"><h2>Share of paid presence</h2><p class="note">Share of active ad-days in the period. Ads with no real start date are not counted.</p>${sbars("ad","ad-days")}</section>
+   <section class="panel"><h2>Share of organic response</h2><p class="note">Share of interactions: likes or reactions, comments and shares.</p>${sbars("eng","interactions")}</section></div>`;
+  // distributions: customer needs + incentive types
+  h+=`<div class="grid2"><section class="panel"><h2>Customer needs addressed</h2><p class="note">SOMIN's customer-need tags, as a share of the content in view. ${NB} The marker and right-hand column compare ${esc(BR)}'s own content with its rivals'. Click a bar for the posts.</p>${gapBars(rs,"need",LIST.need,12,"var(--accent)",o=>`Customer need · ${o.n}`)}</section>
+   <section class="panel"><h2>Incentive types</h2><p class="note">SOMIN's incentive-type tags, as a share of the content in view. ${NB} ${esc(BR)} vs rivals on the right.</p>${gapBars(rs,"pt",LIST.pt,12,"color-mix(in srgb,var(--accent) 55%,var(--chip))",o=>`Incentive · ${o.n}`)}</section></div>`;
+  const heat=(title,note,key,names,minN,mom)=>{const rows=b.filter(o=>o.rs.length>=minN&&!P[o.pid].regulator).sort((x,y)=>y.rs.length-x.rs.length).slice(0,16);
+    const used=names.map((n,i)=>i).filter(i=>rows.some(o=>o.rs.some(r=>r[key]>>i&1)));if(!rows.length||!used.length)return "";
+    let t=`<section class="panel full"><h2>${title}</h2><p class="note">${note}</p><div class="scroll"><table class="heat"><thead><tr><th></th>${used.map(i=>`<th>${esc(names[i])}</th>`).join("")}</tr></thead><tbody>`;
+    for(const o of rows){const p=P[o.pid];t+=`<tr><th class="rh"><span class="dot" style="background:${col(p)}"></span>${esc(label(p))}</th>`+used.map(i=>{const hit=o.rs.filter(r=>r[key]>>i&1);const s=hit.length/o.rs.length;
+      if(!hit.length)return `<td class="z">·</td>`;return `<td data-ev="${reg(`${label(p)} · ${names[i]}`,hit)}" style="background:color-mix(in srgb,var(--accent) ${Math.round(Math.min(1,s/0.6)*80)}%,var(--chip));color:${s>.35?"var(--on-accent)":"var(--ink)"}" title="${hit.length} of ${o.rs.length}">${Math.round(s*100)}%</td>`}).join("")+"</tr>"}
+    return t+(mom?momRow(key,names,used):"")+`</tbody></table></div>${mom&&S.period==="90"?`<p class="small">${NB} Bottom row: change in competitor organic posts for each column, last 90 days vs the 90 before. Organic only, because paid tracking for many advertisers started recently. Part of a change can be seasonal; the monthly rows further down show the full pattern.</p>`:""}</section>`};
+  h+=heat("Offers by advertiser","Share of each advertiser's content carrying each offer type. Click a cell for the content.","of",OF,15,true);
+  h+=heat("Products and services by advertiser","Share of each advertiser's content featuring each product family.","pf",PF,15,true);
+  h+=mentionsPanel(rs);
+  if(S.period==="90"){
+    const weeks=[...Array(CFG.weeks).keys()],MON0=CFG.mon0;const rows=b.filter(o=>!P[o.pid].regulator).sort((x,y)=>y.rs.length-x.rs.length).slice(0,16);
+    const wkOf=r=>Math.floor((r.d-MON0)/7);
+    h+=heatRows("Launch radar, weekly","New ads (by start date) and organic posts per week. A dark cell is a burst: a launch, a sale or a refresh.",
+      rows.map(o=>({label:label(P[o.pid]),dot:col(P[o.pid]),cells:weeks.map(w=>{const x=o.rs.filter(r=>!r.ph&&!r.snap&&r.d>=P0&&wkOf(r)===w);return {n:x.length,rs:x}})})),{cols:weeks.map(w=>dstr(MON0+w*7))});
+  }
+  if(S.mk==="ALL"){
+    h+=`<section class="panel full"><h2>${esc(BR)} by market</h2><p class="note">${esc(BR)}'s share in each market for the vertical, channels, filters and period in view. Click a market to open its dive-in.</p><div class="scroll"><table class="lb" style="min-width:640px"><thead><tr><th>Market</th><th>${esc(BR)} ad-day share</th><th>${esc(BR)} interaction share</th><th>Largest rival (ad-days)</th><th>New competitor ads</th></tr></thead><tbody>`+
+    MKS.map(m=>{const x=R.filter(r=>inScope(r,m));const p=x.filter(r=>r.paid),o=x.filter(r=>!r.paid);const a=p.reduce((s,r)=>s+metric(r),0),ga=p.filter(r=>P[r.pid].focal).reduce((s,r)=>s+metric(r),0);
+      const e=o.reduce((s,r)=>s+r.m,0),ge=o.filter(r=>P[r.pid].focal).reduce((s,r)=>s+r.m,0);const bb=agg(p.filter(r=>!P[r.pid].focal)).sort((x,y)=>y.ad-x.ad)[0];
+      return `<tr class="row" data-go="|${m}"><td>${MKN[m]}</td><td>${pct(ga,a)}%</td><td>${pct(ge,e)}%</td><td>${bb?esc(P[bb.pid].name)+" ("+pct(bb.ad,a)+"%)":"–"}</td><td>${fmt(p.filter(r=>!r.ph&&r.d>=P0&&!P[r.pid].focal).length)}</td></tr>`}).join("")+`</tbody></table></div></section>`;
+  }
+  h+=trends();
+  const latest=rs.filter(r=>!P[r.pid].focal&&(r.th||(r.web&&!r.snap))&&(r.la||r.of)).sort((a,c)=>c.d-a.d);
+  const seen=new Set(),pick=[];for(const r of latest){const k=r.col||r.id;if(seen.has(k))continue;seen.add(k);pick.push(r);if(pick.length>=12)break}
+  h+=`<section class="full"><h2 style="margin-top:6px">Latest competitor moves</h2><p class="note">The newest competitor posts and ads with an offer or launch message. <button class="pill" style="background:var(--accent);color:var(--on-accent)" data-ev="${reg("All competitor offers and launches",latest)}">Open all ${fmt(latest.length)}</button></p><div class="cards">${pick.map(card).join("")}</div></section>`;
+  h+=`<footer>${esc(CFG.footer)} ${fmt(M.n)} posts and ads. See Sources &amp; scope.</footer>`;
+  return h;
+}
+function trends(){
+  const rs=R.filter(r=>inTrend(r));
+  const cr=rs.filter(r=>!P[r.pid].focal&&!P[r.pid].regulator);
+  let h=`<div class="trendhead"><div><p class="eyebrow">Monthly trends · ${esc(CFG.months_text)}</p><h2 style="font-size:24px">How the market moved, month by month</h2></div>
+   ${CFG.lfl_toggle?`<label><input type="checkbox" id="stToggle" ${S.stories?"checked":""} onchange="S.stories=this.checked;render()"> ${esc(CFG.lfl_toggle)}</label>`:""}</div>
+   <p class="note">Ads are placed in the month they started. Channel, offering, segment and incentive filters apply. ${esc(CFG.paid_note||"")}</p>
+   <section class="panel full"><h2>Monthly activity</h2><p class="note">Organic posts and new ads per month, with ${esc(BR)}'s share of ad-days as a line. Click a bar for the content.</p>${activityChart(rs)}</section>`;
+  h+=heatRows("Products and services, by month","Share of competitor content featuring each product family each month. A rising row is a category competitors are pushing harder.",bitTrend(cr,"pf",PF,12),{share:true});
+  const brands=agg(rs).filter(o=>!P[o.pid].regulator).sort((x,y)=>y.rs.length-x.rs.length).slice(0,16);
+  h+=heatRows("Launch radar, monthly","New ads (by start date) and organic posts per month by advertiser. Click a cell to see what launched.",brands.map(o=>({label:label(P[o.pid]),dot:col(P[o.pid]),cells:monthly(o.rs).map(x=>({n:x.length,rs:x}))})));
+  h+=`<section class="panel full"><h2>New offers and products, by first-seen date</h2><p class="note">Offers and products as SOMIN tagged them, first seen after ${esc(CFG.new_since_text)}, on pages tracked for at least 60 days before, with at least 3 items. This is when each promotion or product launched in social and paid media. Click a row for the content.</p>${fsTable(firstSeen(rs))}</section>`;
+  h+=heatRows("Customer needs, by month","Share of competitor content addressing each customer need each month (SOMIN tags).",idxTrend(cr,"need",LIST.need,12,14),{share:true});
+  h+=heatRows("Incentive types, by month","Share of competitor content carrying each incentive type each month (SOMIN tags).",idxTrend(cr,"pt",LIST.pt,12,14),{share:true});
+  const bm=monthly(rs);
+  const split=[{label:"Products (goods)",f:r=>r.gs&1},{label:"Services",f:r=>r.gs&2},{label:"B2C",f:r=>r.nc&1},{label:"B2B",f:r=>r.nc&2}].map(o=>({label:o.label,cells:bm.map(x=>{const hit=x.filter(o.f);return {n:hit.length,share:x.length?hit.length/x.length:0,rs:hit}})}));
+  h+=heatRows("Offering type and market segment, by month","Share of all content in view tagged as products or services, and as business-to-consumer or business-to-business.",split,{share:true});
+  return h;
+}
+// ---------- cards, thumbs, text ----------
+function card(r){
+  const p=P[r.pid];const met=r.web?(r.snap?"Website page":"Product update"):r.paid?(r.ph?"start date unknown":`${fmt(metric(r))} ad-days`):`${fmt(r.m)} interactions`;
+  const perks=r.perk.slice(0,3).map(i=>`<span class="chip p">${esc(LIST.perk[i])}</span>`).join("");
+  const cts=r.ct.slice(0,2).map(i=>`<span class="chip">${esc(LIST.ct[i])}</span>`).join("");
+  const nd=r.need.slice(0,2).map(i=>`<span class="chip">${esc(LIST.need[i])}</span>`).join("");
+  const link=r.web?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Open page ↗</a>`:r.code?`<a href="https://www.instagram.com/p/${esc(r.code)}/" target="_blank" rel="noopener">Instagram ↗</a>`:"";
+  const dates=r.web&&r.snap?"read "+(CFG.web_read||""):r.paid?(r.ph?"live in period":`${dstr(r.d)} → ${r.end<99999?dstr(r.end):"live"}`):dstr(r.d);
+  return `<article class="pc"><div class="im">${r.th?`<img data-th="${r.id}" data-pid="${r.pid}" alt="${esc(p.name)} content">`:r.pv?`<a href="${esc(r.url)}" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="w/${r.pv}.jpg" loading="lazy" alt="${esc(p.name)} website page" style="object-position:top"></a>`:`<span>${r.web?"Website":r.vid?"Video":"No preview"}</span>`}</div>
+   <div class="b"><div class="mt"><span>${esc(r.plat)}</span><span>${dates}</span></div><div class="br"><span class="dot" style="background:${col(p)}"></span>${esc(p.name)} <span class="small">${p.mk}</span></div>
+   <div data-tx="${r.id}" data-sh="${r.mk}_${r.sh}"><div class="tx small">Loading text…</div></div>
+   <div class="chips">${perks}${cts}${nd}</div>
+   <div class="id"><span class="metric">${met}</span><span>${link}${r.web?"":` SOMIN ${r.id%1e12}`}</span></div></div></article>`;
+}
+async function getThumbs(pid){if(!thumbs[pid])thumbs[pid]=fetch(`t/t_${pid}.json`).then(r=>r.ok?r.json():{}).catch(()=>({}));return thumbs[pid]}
+async function fillThumb(img){const t=await getThumbs(img.dataset.pid);const x=t[img.dataset.th];if(x)img.src=x[0];else img.replaceWith(Object.assign(document.createElement("span"),{textContent:"No preview"}))}
+async function getText(sh){if(!texts[sh])texts[sh]=fetch(`data/x_${sh}.json`).then(r=>r.ok?r.json():{}).catch(()=>({}));return texts[sh]}
+async function fillText(el){const t=await getText(el.dataset.sh);const x=t[el.dataset.tx]||["","",""];
+  el.innerHTML=`${x[1]?`<div class="ti">${esc(x[1])}</div>`:""}<div class="tx">${esc(x[0])||'<span class="small">No caption text</span>'}</div>${x[2]?`<div class="hi">SOMIN insight: ${esc(x[2])}</div>`:""}`}
+function sheet(title,html){
+  const host=document.getElementById("sheets");const v=document.createElement("div");v.className="veil";
+  v.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="hdr"><h2>${esc(title)}</h2><button class="x">Close</button></div><div class="bdy">${html}</div></div>`;
+  v.onclick=e=>{if(e.target===v)v.remove()};v.querySelector(".x").onclick=()=>v.remove();
+  addEventListener("keydown",function k(e){if(e.key==="Escape"){v.remove();removeEventListener("keydown",k)}});
+  host.appendChild(v);return v.querySelector(".bdy");
+}
+function bigImage(src,cap){sheet("Creative concept",`<p class="small">${esc(cap)}</p><img src="${esc(src)}" alt="Creative concept" style="max-width:min(100%,560px);border-radius:14px;display:block">`)}
+function plate(title,rs,sub){
+  const nP=rs.filter(r=>r.paid).length,nW=rs.filter(r=>r.web).length,nO=rs.length-nP-nW;
+  const body=sheet(title,`<div class="plate">${sub?`<p class="lede" style="margin-bottom:10px">${md(sub)}</p>`:""}<div class="bar"><b>${fmt(rs.length)}</b> pieces of content · ${fmt(nP)} ads · ${fmt(nO)} organic posts${nW?` · ${fmt(nW)} website items`:""}
+    <label>Sort <select id="pSort"><option value="m">Top performing</option><option value="d">Newest</option><option value="o">Oldest</option></select></label><span class="small">Organic ranked by interactions, ads by ad-days in the selected period.</span></div><div class="cards" id="pCards"></div><button class="more" id="pMore">Show more</button></div>`);
+  let n=0,sorted;
+  const sort=k=>{sorted=rs.slice().sort((a,b)=>k==="d"?b.d-a.d:k==="o"?a.d-b.d:(metric(b)-metric(a))||(b.d-a.d));n=0;body.querySelector("#pCards").innerHTML="";more()};
+  const more=()=>{const chunk=sorted.slice(n,n+24);n+=chunk.length;const c=body.querySelector("#pCards");c.insertAdjacentHTML("beforeend",chunk.map(card).join(""));
+    c.querySelectorAll("img[data-th]:not([src])").forEach(fillThumb);c.querySelectorAll("[data-tx]").forEach(el=>{if(!el.dataset.done){el.dataset.done=1;fillText(el)}});body.querySelector("#pMore").hidden=n>=sorted.length};
+  body.querySelector("#pSort").onchange=e=>sort(e.target.value);body.querySelector("#pMore").onclick=more;sort("m");
+}
+function adv(pid){
+  const p=P[pid];const rs=R.filter(r=>r.pid===pid&&inScope(r,"ALL"));const all=R.filter(r=>r.pid===pid);
+  const tr=R.filter(r=>r.pid===pid&&inTrend(r,"ALL"));
+  const paid=rs.filter(r=>r.paid),org=rs.filter(isOrg),web=rs.filter(r=>r.web);
+  const start=REG.length;
+  const bits=(arr,key,names)=>names.map((n,i)=>({n,x:arr.filter(r=>r[key]>>i&1)})).filter(o=>o.x.length).sort((a,b)=>b.x.length-a.x.length);
+  const c=col(p);const t=o=>`${p.name} · ${o.n}`;
+  const fu=["TOFU · awareness","MOFU · consideration","BOFU · conversion"].map((n,i)=>({n,x:rs.filter(r=>r.fu===i)}));
+  const plats=[...ORG,...PAID,"Website"].map(n=>({n,x:rs.filter(r=>r.plat===n)})).filter(o=>o.x.length);
+  const fmts=[{n:"Video",x:rs.filter(r=>r.vid)},{n:"Image or carousel",x:rs.filter(r=>!r.vid&&r.th)},{n:"No visual captured",x:rs.filter(r=>!r.vid&&!r.th)}].filter(o=>o.x.length);
+  const segs=[{n:"Products (goods)",x:rs.filter(r=>r.gs&1)},{n:"Services",x:rs.filter(r=>r.gs&2)},{n:"B2C",x:rs.filter(r=>r.nc&1)},{n:"B2B",x:rs.filter(r=>r.nc&2)}].filter(o=>o.x.length);
+  const gal=(ti,arr,k)=>{const s=new Set(),out=[];for(const r of arr){const kk=r.col||r.id;if(s.has(kk))continue;s.add(kk);out.push(r);if(out.length>=k)break}
+    return out.length?`<section class="full"><h2>${ti}</h2><p class="note"><button class="pill" style="background:var(--accent);color:var(--on-accent)" data-ev="${reg(`${p.name} · ${ti}`,arr)}">Open all ${fmt(arr.length)}</button></p><div class="cards">${out.map(card).join("")}</div></section>`:""};
+  const fa=M.firstAd[pid];
+  const sep='<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">';
+  const html=`<p class="eyebrow">${MKN[p.mk]} · ${VN[S.vert]} · ${esc((S.period==="90"?CFG.recent_label:CFG.full_label).toLowerCase())} · channels and filters as selected</p>
+   <div class="kpis"><div class="kpi"><div class="v">${fmt(org.length)}</div><div class="l">organic posts</div></div><div class="kpi"><div class="v">${fmt(org.reduce((s,r)=>s+r.m,0))}</div><div class="l">interactions</div></div>
+   <div class="kpi"><div class="v">${org.length?fmt(org.reduce((s,r)=>s+r.m,0)/org.length):"–"}</div><div class="l">interactions per post</div></div><div class="kpi"><div class="v">${fmt(paid.length)}</div><div class="l">ads live in period</div></div>
+   <div class="kpi"><div class="v">${fmt(paid.filter(r=>!r.ph&&r.d>=P0).length)}</div><div class="l">new ads</div></div><div class="kpi"><div class="v">${fmt(paid.reduce((s,r)=>s+metric(r),0))}</div><div class="l">ad-days</div></div></div>
+   <p class="small">${rs.length<all.length?`Showing ${fmt(rs.length)} of ${fmt(all.length)} items for this page under the current vertical, period, channels and filters. `:""}${fa?`SOMIN has tracked this page's ads since ${dstr(dayOf(fa))}.`:"No ads with a real start date are recorded for this page."}</p>
+   ${siteBlock(p)}<div class="grid2"><section class="panel"><h2>Products and services</h2><p class="note">Product families, then the exact products SOMIN tagged.</p>${bars(bits(rs,"pf",PF),rs.length,c,t)}${sep}${bars(byIdx(rs,"prod",LIST.prod,12),rs.length,c,t)}</section>
+   <section class="panel"><h2>Offers and discounts</h2><p class="note">Offer types, then the exact offers as written.</p>${bars(bits(rs,"of",OF),rs.length,"var(--hi)",t)}${sep}${bars(byIdx(rs,"perk",LIST.perk,14),rs.length,"var(--hi)",t)}</section></div>
+   <div class="grid2"><section class="panel"><h2>Incentive types</h2>${bars(byIdx(rs,"pt",LIST.pt,10),rs.length,"var(--hi)",t)}</section>
+   <section class="panel"><h2>Customer needs</h2>${bars(byIdx(rs,"need",LIST.need,10),rs.length,c,t)}</section></div>
+   <div class="grid2"><section class="panel"><h2>Types of content</h2><p class="note">SOMIN content types and funnel stage.</p>${bars(byIdx(rs,"ct",LIST.ct,10),rs.length,c,t)}${sep}${bars(fu,rs.length,c,t)}</section>
+   <section class="panel"><h2>Channels, formats and segment</h2>${bars(plats,rs.length,c,t)}${sep}${bars(fmts,rs.length,c,t)}${sep}${bars(segs,rs.length,c,t)}</section></div>
+   <div class="grid2"><section class="panel"><h2>Audiences addressed</h2>${bars(byIdx(rs,"aud",LIST.aud,10),rs.length,c,t)}</section>
+   <section class="panel"><h2>Tone and occasions</h2>${bars(byIdx(rs,"tone",LIST.tone,6),rs.length,c,t)}${sep}${bars(byIdx(rs,"occ",LIST.occ,6),rs.length,c,t)}</section></div>
+   <div class="trendhead"><div><p class="eyebrow">Monthly trends</p><h2>${esc(p.name)} month by month</h2></div></div>
+   <section class="panel full"><h2>Monthly activity</h2>${activityChart(tr)}</section>
+   ${heatRows("Products and services, by month","Share of this page's content featuring each product family.",bitTrend(tr,"pf",PF,4),{share:true})}
+   ${heatRows("Incentive types, by month","Share of this page's content carrying each incentive type.",idxTrend(tr,"pt",LIST.pt,4,10),{share:true})}
+   ${heatRows("Customer needs, by month","Share of this page's content addressing each need.",idxTrend(tr,"need",LIST.need,4,10),{share:true})}
+   <section class="panel full"><h2>New offers and products, first seen since ${esc(CFG.new_since_text)}</h2>${fsTable(firstSeen(tr),40,false)}</section>
+   ${gal("Longest-running ads",paid.slice().sort((a,b)=>metric(b)-metric(a)),8)}${gal("Top organic posts",org.slice().sort((a,b)=>b.m-a.m),8)}${gal("Latest content",rs.slice().sort((a,b)=>b.d-a.d),8)}`;
+  const body=sheet(`${p.name} · ${MKN[p.mk]}`,html);wire(body);
+}
+// ---------- marketing ----------
+const vpill=v=>`<span class="v-pill ${v.startsWith("POSSIBLE")?"ws":/COMPETITOR|BLOCKED|CONTESTED|OCCUPIED/.test(v)?"am":"gl"}">${esc(v)}</span>`;
+const tpill=t=>`<span class="trend ${t==="RISING"?"up":t==="EMERGING"?"new":""}">${esc(t)}</span>`;
+function spark(l){const W=140,H=34,mx=Math.max(1e-9,...l.series,...l.focal_series,...l.comp_series);const pt=a=>a.map((v,i)=>`${4+i*(W-8)/Math.max(1,a.length-1)},${H-4-v/mx*(H-8)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-label="Monthly share"><polyline points="${pt(l.comp_series)}" fill="none" stroke="var(--ink3)" stroke-width="1.3" stroke-dasharray="3 2"/><polyline points="${pt(l.focal_series)}" fill="none" stroke="var(--accent)" stroke-width="1.5"/><polyline points="${pt(l.series)}" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>`}
+function wsSection(mk,v){
+  const w=M.ws[`${mk}-${v}`];if(!w)return "";
+  const st=S.wsDim||"all";
+  const lanes=w.lanes.filter(l=>st==="all"||l.dim===st).sort((a,b)=>(b.trending?1:0)-(a.trending?1:0)||b.n-a.n);
+  const rows=lanes.slice(0,S.wsMore?999:22);
+  const wc=M.wsChains.find(c=>c.key===`WS-${mk}-${v}`);
+  return `<section class="panel full"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between"><div><p class="eyebrow">Trending whitespace · ${VN[v]} · ${esc(CFG.months_text)}, monthly</p><h2>Which lanes are opening up</h2></div>
+     <span class="pills">${["all","Audience","Customer need","Topic","Occasion"].map(d=>`<button aria-pressed="${st===d}" onclick="S.wsDim='${d}';render()">${d==="all"?"All lanes":d}</button>`).join("")}</span></div>
+   <p class="note">Each lane is a SOMIN concept: an audience, customer need, topic or occasion. Shares are of each cohort's own content in ${esc(CFG.recent_months_text)}: LOW under 5%, MEDIUM 5–20%, HIGH over 20%. ${esc(BR)} has ${fmt(w.n_focal_recent)} items and competitors ${fmt(w.n_comp_recent)}. These workspaces have no creator or audience cohort, so the strongest verdict is <b>POSSIBLE WHITESPACE — UNVERIFIED</b>. A creator panel read over the same months would confirm it. The trend label comes from the lane's monthly share of all content. Response is the median interactions of the lane's organic posts against the market median: it measures response, not demand. ${esc(CFG.ws_exclude_text||"")} Highlighted rows are trending lanes.</p>
+   <div class="scroll"><table class="lb lanes" style="min-width:900px"><thead><tr><th>Lane</th><th>Verdict</th><th>Trend</th><th>Monthly share</th><th>${esc(BR)}</th><th>Competitors</th><th>Response</th><th>Items</th><th>Who publishes it</th></tr></thead><tbody>`+
+   rows.map(l=>`<tr class="row ${l.trending?"tr":""}" data-ids="${l.ev.join(",")}" data-t="${esc(l.dim)} · ${esc(l.lane)} · ${MKN[mk]} ${VN[v]}" data-s="${esc(`${l.verdict} · ${l.trend}. Monthly share of all content: ${l.series.map(x=>(x*100).toFixed(1)+"%").join(" · ")}.`)}"><td class="ln"><span class="tag">${esc(l.dim)}</span> ${esc(l.lane)}</td><td>${vpill(l.verdict)}</td><td>${tpill(l.trend)}</td><td>${spark(l)}</td>
+     <td>${(l.focal_recent*100).toFixed(1)}% <span class="small">${l.focal_label}</span></td><td>${(l.comp_recent*100).toFixed(1)}% <span class="small">${l.comp_label}</span></td><td>${l.ri?l.ri.toFixed(1)+"×":"<span class='small'>too few</span>"}</td><td>${l.n}</td><td class="t">${esc(l.brands.map(b=>b[0]+" "+b[1]).join(", "))}</td></tr>`).join("")+
+   `</tbody></table></div><div class="legend2"><span><i style="background:var(--ink);height:3px"></i>share of all content</span><span><i style="background:var(--accent);height:3px"></i>${esc(BR)}</span><span><i style="background:var(--ink3);height:3px"></i>competitors</span>${lanes.length>22?` <button class="pill" style="background:var(--chip)" onclick="S.wsMore=!S.wsMore;render()">${S.wsMore?"Show fewer":"Show all "+lanes.length+" lanes"}</button>`:""}</div></section>
+   ${wc?chain(wc,true):""}`;
+}
+function marketing(){
+  REG.length=0;
+  const vs=S.vert==="all"?VMAIN:[S.vert];
+  const want=c=>{const [mk,v,src]=c.key.split("-");return vs.includes(v)&&((src==="paid"&&PAID.some(x=>S.ch[x]))||(src==="organic"&&ORG.some(x=>S.ch[x])))};
+  let h=`<p class="eyebrow" style="margin-top:24px">Marketing view · ${S.mk==="ALL"?"all markets":MKN[S.mk]} · ${VN[S.vert]}</p>
+   <h1>${S.mk==="ALL"?"Whitespace and insight chains by market":"What to build in "+MKN[S.mk]}</h1>
+   <p class="lede">The monthly whitespace read finds the lanes opening up month by month. Each insight chain then goes from a signal in the data, to the SOMIN insight that explains it, to the lane ${esc(BR)} can take, to a TOFU, MOFU and BOFU idea. Every idea comes with ${M.nexpr?"a creative concept (copy plus a schematic visual) and ":""}the real posts it learns from.</p>`;
+  if(S.mk==="ALL"){
+    h+=`<section class="full"><h2>Trending whitespace by market</h2><p class="note">The top trending lanes per market and vertical. All are POSSIBLE WHITESPACE — UNVERIFIED (two-cohort read). Click a lane for its evidence, or a market for the full map.</p><div class="wsx">`+
+    MKS.flatMap(m=>vs.map(v=>{const w=M.ws[`${m}-${v}`];if(!w)return "";const tl=w.lanes.filter(l=>l.trending).slice(0,4);
+      return `<div class="wscard"><h3>${MKN[m]} · ${VN[v]}</h3>${tl.map(l=>`<button class="lane" data-ids="${l.ev.join(",")}" data-t="${esc(l.dim)} · ${esc(l.lane)} · ${MKN[m]}"><span><span class="tag">${esc(l.dim)}</span> ${esc(l.lane)}</span>${tpill(l.trend)}</button>`).join("")||'<p class="small">No lane met the trending rules.</p>'}<button class="pill" style="background:var(--accent-soft);align-self:flex-start;margin-top:6px" data-go="${v}|${m}">Open ${m} map</button></div>`})).join("")+`</div></section>`;
+    const cs=M.chains.filter(want);
+    h+=`<section class="panel full"><h2>Insight chains</h2><div class="scroll"><table class="matrix"><thead><tr><th>Market</th><th>Vertical</th><th>Media</th><th>Chain</th><th>Verdict</th></tr></thead><tbody>`+
+    MKS.flatMap(m=>cs.filter(c=>c.key.startsWith(m+"-")).map(c=>{const [mk,v,src]=c.key.split("-");return `<tr><td>${MKN[mk]}</td><td>${VN[v]}</td><td>${src==="paid"?"Paid":"Organic"}</td><td><button data-go="${v}|${mk}">${esc(c.title)}</button><div class="small">${esc(c.signal.figure)}</div></td><td>${vpill(c.opportunity.verdict)}</td></tr>`})).join("")+`</tbody></table></div></section>`;
+    return h+`<footer>Insights come from SOMIN Perspective Studies and stories in the ${esc(BR)} market workspaces.${M.nexpr?" Creative concepts are written by Claude from these SOMIN insight chains; images are schematics unless marked as generated.":""} See Sources &amp; scope.</footer>`;
+  }
+  for(const v of vs)h+=wsSection(S.mk,v);
+  const cs=M.chains.filter(c=>c.key.startsWith(S.mk+"-")&&want(c)).sort((a,b)=>a.key.localeCompare(b.key));
+  h+=`<h2 style="margin-top:28px">Insight chains from the ${esc(CFG.recent_label.toLowerCase())}</h2>`;
+  if(!cs.length)h+=`<p class="lede">No chain matches this vertical and channel selection.</p>`;
+  for(const c of cs)h+=chain(c,false);
+  return h+`<footer>Reference posts are real SOMIN records. Ideas are proposals built from them and labelled with their sources. ${M.nexpr?"Creative concepts: copy written by Claude from the SOMIN chain; visuals are schematic layouts.":""}</footer>`;
+}
+function fbar(a){const cl=["color-mix(in srgb,var(--accent) 45%,var(--surface))","var(--accent)","var(--accent-ink)"];return `<div class="fbar">${a.map((x,i)=>`<span style="width:${x}%;background:${cl[i]}" title="${["TOFU","MOFU","BOFU"][i]} ${x}%"></span>`).join("")}</div>`}
+function chain(c,isWS){
+  const k0=c.key.split("-");const v=isWS?k0[2]:k0[1],src=isWS?"whitespace":k0[2];const ins=c.insight;
+  const refs=a=>(a||[]).map(id=>{const r=R.find(x=>x.id===id);return r?`<button data-ids="${id}" data-t="Reference post" aria-label="Open reference">${r.th?`<img data-th="${id}" data-pid="${r.pid}" alt="">`:esc(P[r.pid].name)}</button>`:""}).join("");
+  const col3=(k,o)=>{const key=`P${c.pillar}-${k[0]}-01`;const ex=M.expr[key];const cc=o.concept||{};
+   return `<div class="fcol"><div class="st"><b>${k}</b><span class="small">${esc(o.goal)}</span></div>
+    ${ex&&ex.img?`<button class="expr" data-big="x/${key}.jpg" data-cap="${esc(`${key} · ${ex.subtype||""} · hook “${ex.hook||""}”${ex.cta?` · CTA “${ex.cta}”`:""}`)}"><img src="x/${key}.jpg" alt="Creative concept ${key}" loading="lazy"></button>
+    <div class="prov">Creative concept ${key} · ${esc(ex.subtype||"")} · gate PASS</div>`:cc.hook?`<div class="prov">Concept · ${esc(cc.subtype||"")} · hook “${esc(cc.hook)}”${(o.cta||cc.cta)?` · CTA “${esc(o.cta||cc.cta)}”`:""}</div>`:""}
+    <p style="margin:0">${esc(o.idea)}</p>
+    <div class="meta"><span class="tag">${esc(o.format)}</span><span class="tag g">${esc(o.channel)}</span>${o.offer&&o.offer!=="none"?`<span class="tag s">${esc(o.offer)}</span>`:""}</div>
+    <p class="small" style="margin:0">Why: ${esc(o.why)}</p><div class="small">Learns from:</div><div class="refs">${refs(o.refs)}</div>
+    <div class="small">Sources: ${(o.sources||[]).map(esc).join(" · ")}</div></div>`};
+  const st=c.stats;
+  return `<article class="chain"><div class="ch-h"><span class="tag ${src==="paid"?"s":"g"}">${src==="paid"?"Paid media":src==="organic"?"Organic":"Trending whitespace"}</span><span class="tag">${VN[v]}</span><h2>${esc(c.title)}</h2>${vpill(c.opportunity.verdict)}${c.opportunity.trend?tpill(c.opportunity.trend):""}</div>
+   <div class="steps">
+    <div class="step"><div class="k"><i>1</i>Signal</div><p>${esc(c.signal.text)}</p><span class="fig">${esc(c.signal.figure)}</span>
+      ${st?`<div style="margin-top:10px"><div class="small">Funnel mix, ${esc(BR)} vs competitors</div>${fbar(st.funnel.focal)}<div class="small">${esc(BR)} ${st.funnel.focal.join(" / ")}% · TOFU / MOFU / BOFU</div>${fbar(st.funnel.competitors)}<div class="small">Competitors ${st.funnel.competitors.join(" / ")}%</div></div>`:""}
+      <p style="margin-top:10px"><button class="pill" style="background:var(--accent);color:var(--on-accent)" data-ids="${(c.signal.ev||[]).join(",")}" data-t="Signal evidence · ${esc(c.title)}">Open evidence</button></p></div>
+    <div class="step"><div class="k"><i>2</i>SOMIN insight</div>${ins.quote?`<div class="quote">“${esc(ins.quote)}”</div>`:'<p class="small">No SOMIN study theme was available for this chain.</p>'}
+      <p class="small">${ins.type==="story"?`SOMIN story ${ins.story?.id??""}`:`${esc((ins.type||"").replace("_"," "))} theme ${ins.theme_id} · study ${ins.study_id} (${esc(ins.study_name)}) · n=${ins.n}`}</p><p class="small">${esc(ins.metric_note)}</p></div>
+    <div class="step"><div class="k"><i>3</i>Opportunity</div><p>${esc(c.opportunity.text)}</p>${vpill(c.opportunity.verdict)}<p class="small" style="margin-top:8px">${esc(c.opportunity.verdict_note)}</p></div>
+   </div><div class="wtb"><h3>What to build</h3><div class="fun">${["TOFU","MOFU","BOFU"].map(k=>col3(k,c.build[k])).join("")}</div></div></article>`;
+}
+function scopeDialog(){
+  const n=R.length,o=R.filter(r=>!r.paid).length,ph=R.filter(r=>r.ph).length;
+  const fill=s=>esc(s).replace("{N}",fmt(n)).replace("{O}",fmt(o)).replace("{A}",fmt(n-o)).replace("{PH}",fmt(ph)).replace("{PT}",LIST.pt.length).replace("{NEED}",LIST.need.length);
+  document.getElementById("scopeBody").innerHTML=`<dl>${CFG.scope.map(([dt,dd])=>`<dt>${esc(dt)}</dt><dd>${fill(dd)}</dd>`).join("")}</dl>`;
+}
+load().catch(e=>{document.getElementById("app").innerHTML=`<div class="loading">The data files did not load (${esc(e.message)}). Reload the page to try again.</div>`;console.error(e)});
+</script>

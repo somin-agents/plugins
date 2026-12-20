@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "somin": {
+      "type": "http",
+      "url": "https://cloud.somin.ai/mcp"
+    }
+  }
+}

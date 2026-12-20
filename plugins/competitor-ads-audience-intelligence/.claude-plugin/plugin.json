@@ -1,0 +1,28 @@
+{
+  "name": "competitor-ads-audience-intelligence",
+  "displayName": "SOMIN Competitor Ads & Audience Intelligence",
+  "version": "0.1.0",
+  "description": "Competitor ads and audience intelligence on SOMIN data: strategy, tactical and calendar dashboards and brand briefing decks built from SOMIN insight chains, moments and propositions, with a creative concept (hook, caption, CTA and visual layout) on every post. Requires the SOMIN connector.",
+  "author": {
+    "name": "SOMIN (Prof. Aleks Farseev)",
+    "url": "https://somin.ai"
+  },
+  "homepage": "https://somin.ai",
+  "repository": "https://github.com/somin-agents/plugins",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "documentationUrl": "https://cloud.somin.ai/manuals/somin-mcp-claude.html",
+  "supportUrl": "mailto:ask@somin.ai",
+  "privacyPolicyUrl": "https://somin.ai/privacy-policy/",
+  "termsOfServiceUrl": "https://somin.ai/saas-terms-general/",
+  "keywords": [
+    "somin",
+    "competitor analysis",
+    "ads intelligence",
+    "audience insights",
+    "whitespace",
+    "content calendar",
+    "creative concepts",
+    "marketing strategy"
+  ]
+}

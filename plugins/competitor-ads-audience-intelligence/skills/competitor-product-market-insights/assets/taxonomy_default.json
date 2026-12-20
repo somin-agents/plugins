@@ -1,0 +1,116 @@
+{
+ "offer_families": [
+  [
+   "Driver & rider recruitment",
+   "driver|rider|income|earn|commission|recruit|join as|flexible (working|schedule|hours)|profitable orders|registration|daily pay|weekly pay|cash ?out|tài xế|pendapatan|mitra|คนขับ|ไรเดอร์"
+  ],
+  [
+   "Merchant acquisition",
+   "merchant|restaurant partner|\\bgp\\b|0% gp|join .*as a merchant|ร้านค้า|commission for restaurants|sign up your (store|restaurant)"
+  ],
+  [
+   "Free delivery",
+   "free (saver )?(delivery|shipping|ship)|freeship|miễn phí (giao|vận)|gratis ongkir|ส่งฟรี|no delivery fee|free.{0,10}delivery|\\$0 delivery|0đ (ship|phí)"
+  ],
+  [
+   "BOGO & bundles",
+   "buy ?\\d+ ?(get|free)|b1g1|1 free 1|bogo|1\\+1|mua 1 tặng 1|bundle|combo"
+  ],
+  [
+   "Cashback, coins & points",
+   "cash ?back|coins?|points?|hoàn tiền|rewards?|\\bxu\\b"
+  ],
+  [
+   "Membership & subscription",
+   "member|subscription|unlimited|lm ?plus|\\bplus\\b|\\bpass\\b|vip|free trial"
+  ],
+  [
+   "Percentage discount",
+   "\\d+ ?%|percent"
+  ],
+  [
+   "Fixed-amount discount & codes",
+   "discount|\\boff\\b|voucher|coupon|promo|code|giảm|diskon|potongan|ลด|deal|sale|0đ|baht|฿|₱|\\brp\\b|rm ?\\d|\\$\\d|vnd|idr|php|thb"
+  ],
+  [
+   "Low or stable price claims",
+   "fare|cheap|afford|lower price|low price|hidden|transparent|negotiat|set your own|stable|upfront|no surge|surge"
+  ],
+  [
+   "Loans & financial products",
+   "loan|disburse|paylater|credit limit|installment|vay|pinjam|interest"
+  ]
+ ],
+ "product_families": [
+  [
+   "Food delivery",
+   "food|restaurant|meal|delivery service|dine|menu|pizza|chicken|burger|coffee|tea|drink|dessert|snack|mooncake|bakery|beverage"
+  ],
+  [
+   "Groceries & mart",
+   "grocer|mart|supermarket|fresh|household"
+  ],
+  [
+   "Dine-out & reservations",
+   "dine out|dine-out|reservation|dine in"
+  ],
+  [
+   "Parcel & courier",
+   "courier|parcel|express|send|package|logistic|lalamove|moving|truck|van"
+  ],
+  [
+   "Car ride-hailing",
+   "ride-hailing|ride hailing|ride-sharing|car service|car ride|4w|green car|ride service|online taxi"
+  ],
+  [
+   "Bike & motorbike rides",
+   "bike|motor|mc taxi|ojek|2w"
+  ],
+  [
+   "Taxi & premium cars",
+   "taxi|cab\\b|limo|premium|prime|executive|comfort|zig|bluebird|silver ?bird|airport|chauffeur"
+  ],
+  [
+   "Advance & airport booking",
+   "advance booking|airport|schedule|reserve"
+  ],
+  [
+   "Membership programs",
+   "unlimited|membership|subscription|plus|pass|vip"
+  ],
+  [
+   "Payments & wallet",
+   "pay\\b|wallet|payment|card"
+  ],
+  [
+   "Loans & finance",
+   "loan|credit|paylater|finance|insurance|invest"
+  ],
+  [
+   "Driver & merchant programs",
+   "driver|rider|partner|merchant|recruit|earning"
+  ],
+  [
+   "Rewards & points",
+   "reward|coin|point|cashback"
+  ],
+  [
+   "EV & green mobility",
+   "\\bev\\b|electric|green sm|xanh|vinfast"
+  ]
+ ],
+ "launch_regex": "\\b(now available|now live|now open|now serving|introducing|launch(ed|es|ing)?|new service|grand opening|coming soon)\\b|ra mắt|kini hadir|meluncurkan|เปิดตัว|เปิดให้บริการ",
+ "tactic_lane_regex": "promo|sale\\b|sales\\b|discount|launch|brand offering|giveaway|contest|live shopping|voucher|deal|convenience|product offering|campaign",
+ "generic_lanes": [
+  "general public",
+  "general",
+  "undetermined",
+  "none",
+  "everyone",
+  "promos",
+  "online shopper",
+  "n/a",
+  "general audience"
+ ],
+ "note": "Defaults tuned on a Southeast Asian super-app run (ride-hailing, food delivery, payments). Override offer_families and product_families in spec.json for other categories; build them from concepts-search MAIN_PRODUCT / PERKS_INCENTIVE values."
+}

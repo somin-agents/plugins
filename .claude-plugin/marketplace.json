@@ -1,0 +1,18 @@
+{
+  "name": "somin",
+  "owner": {
+    "name": "SOMIN",
+    "url": "https://somin.ai",
+    "email": "ask@somin.ai"
+  },
+  "metadata": {
+    "description": "SOMIN plugins for Claude: competitor ads, audience and marketing intelligence on SOMIN data."
+  },
+  "plugins": [
+    {
+      "name": "competitor-ads-audience-intelligence",
+      "source": "./plugins/competitor-ads-audience-intelligence",
+      "description": "Strategy, tactical and calendar dashboards and brand briefing decks built from SOMIN competitor data, insight chains, moments and propositions. Requires the SOMIN connector."
+    }
+  ]
+}

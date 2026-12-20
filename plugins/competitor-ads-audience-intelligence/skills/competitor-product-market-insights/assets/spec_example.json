@@ -1,0 +1,142 @@
+{
+ "_comment": "Illustrative filled-in spec for a fictional brand, Northwind. Field reference: references/spec.md.",
+ "brand": "Northwind",
+ "title": "Northwind Competitive Pulse",
+ "source_workspaces": [
+  2001
+ ],
+ "markets": [
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "workspace_ids": [
+    3214
+   ]
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "workspace_ids": [
+    3213
+   ]
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "workspace_ids": [
+    3212
+   ]
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "workspace_ids": [
+    3216
+   ]
+  },
+  {
+   "code": "PH",
+   "name": "the Philippines",
+   "workspace_ids": [
+    3215
+   ]
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "workspace_ids": [
+    3211
+   ]
+  }
+ ],
+ "region_label": "the region",
+ "region_label_short": "All markets",
+ "verticals": [
+  {
+   "key": "m",
+   "label": "Mobility",
+   "keywords": "ride|car\\b|cars\\b|bike|motor|taxi|cab\\b|trip|fare|airport|commut|transport|travel|journey|passenger|limo|ev\\b|electric vehicle|grabcar|grabbike|goride|gocar|becar|bebike|xe |chuyến|đi lại|tumpangan|perjalanan|รถ|เดินทาง|mc taxi|angkas|booking a|chauffeur|shuttle|vehicle|parking|traffic|road|mrt|station",
+   "study_tokens": [
+    "MOB"
+   ]
+  },
+  {
+   "key": "f",
+   "label": "Food & Deliveries",
+   "keywords": "food|restaurant|meal|menu|dine|dining|eat|grocer|mart|merchant|kitchen|cafe|coffee|tea|pizza|chicken|burger|drink|snack|dessert|bakery|mooncake|order|lalamove|courier|parcel|express|send|package|shipping|deliver|makan|ăn|đồ ăn|อาหาร|ร้าน|kuliner|minuman|nasi",
+   "study_tokens": [
+    "FOOD"
+   ]
+  }
+ ],
+ "default_vertical": "f",
+ "vertical_tiebreak": [
+  "f",
+  "m"
+ ],
+ "window": {
+  "start": "2025-10-03",
+  "end": "2026-10-03"
+ },
+ "recent_days": 90,
+ "aliases": {
+  "Green SM/ Xanh SM": "Green SM",
+  "GSM": "Green SM",
+  "Competitor C": "Competitor C",
+  "Competitor C": "Competitor C",
+  "Robinhood Delivery": "Robinhood",
+  "Lalamove Thailand": "Lalamove",
+  "TADA Thailand": "TADA",
+  "Wongnai POS & FoodStory": "Wongnai POS",
+  "Sakay-Ph": "Sakay",
+  "SFD Instant Delivery": "SFD",
+  "Competitor B": "Competitor B"
+ },
+ "brand_verticals": {
+  "Northwind": "x",
+  "Competitor A": "x",
+  "LINE MAN": "x",
+  "Be": "x",
+  "Maxim": "x",
+  "Competitor C": "x",
+  "Bolt": "m",
+  "Competitor B": "f",
+  "Competitor D Food": "f",
+  "Deliveroo": "f",
+  "Robinhood": "f",
+  "Wongnai POS": "f",
+  "SFD": "f",
+  "Lalamove": "f",
+  "ComfortDelGro": "m",
+  "TADA": "m",
+  "Ryde": "m",
+  "NPHVAKakis": "m",
+  "Bluebird": "m",
+  "Angkas": "m",
+  "JoyRide": "x",
+  "Sakay": "m",
+  "APAD": "m",
+  "LPKP": "m",
+  "Green SM": "m"
+ },
+ "regulators": [
+  "APAD",
+  "LPKP",
+  "NPHVAKakis"
+ ],
+ "placeholder_dates": [
+  "2020-01-01",
+  "2025-01-01"
+ ],
+ "like_for_like_exclude": [
+  "Instagram Stories"
+ ],
+ "whitespace_exclude_platforms": [
+  "LinkedIn"
+ ],
+ "known_gaps": [
+  "NPHVAKakis (SG) has no data. Deliveroo, Ryde, APAD, LPKP and Wongnai run no ads.",
+  "Comment-to-win posts in one market collect very large comment counts, so interaction totals lean on that market."
+ ],
+ "curated_rules": []
+}
