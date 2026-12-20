@@ -9,7 +9,7 @@ description: "Scores creative variety as Meta Diversity (0-100, higher is more d
 
 **Two modes.** Pick one before computing anything.
 
-- **Single-campaign mode** — invoked from the Meta Ads report flow. Scores one campaign; output
+- **Single-campaign mode** — scores one Meta Ads campaign; output
   goes into Tab 3 item 8 (see *Output*).
 - **Cohort mode** — invoked by `somin-brand-deck` Step 12A, or whenever the user asks how a
   brand's creative variety compares with its competitors. Scores the brand and every
@@ -17,15 +17,7 @@ description: "Scores creative variety as Meta Diversity (0-100, higher is more d
   (see *Cohort mode* below). Everything under *Stage 0*, *Computing it*, *Computation rules*,
   *Gates*, *The image-only control* and *Bands* applies to both modes.
 
-**SINGLE-CAMPAIGN MODE (canonical definition in meta-ads-report-orchestrator):** in the Meta
-Ads flow this pipeline analyses exactly ONE user-named target campaign. Wherever this skill's files say "Phase 3
-campaigns", "all campaigns in scope", "each campaign", or "per campaign", they resolve to that
-single target campaign; loops execute exactly once; "next campaign" gates are trivially satisfied.
-
-**This file supersedes `spec.md` and `script.md` in this skill folder.** Those describe the
-retired five-dimension framework (Format Diversity, Thematic Diversity, Creative Ratio,
-Andromeda clustering impact, Format/theme gap). Do not read or follow them. Everything needed
-to compute and report the score is below; their root-cause templates survive, restated here.
+Everything needed to compute and report the score is in this file.
 
 ## THE SCORE: Meta Diversity, 0–100, HIGHER IS BETTER
 
@@ -363,7 +355,7 @@ differentiation.
 
 ### Root cause connection — required on every score
 
-Use the template matching the root cause from meta-ads-analyzer. Preserve the logic; do not
+In single-campaign mode, use the template matching the campaign's main performance issue. Preserve the logic; do not
 genericise, and cite the campaign's actual metric values.
 
 - **CREATIVE** — a low score compounds the fatigue: with N effective entities there is no

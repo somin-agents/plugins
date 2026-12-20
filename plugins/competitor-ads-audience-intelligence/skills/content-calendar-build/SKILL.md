@@ -28,10 +28,7 @@ Turn N SOMIN Moments into a dated publishing matrix. The math is mechanical: giv
    - Optional `culturalAnchors` — list of dated cultural moments that should win slot priority (e.g. `[{"date": "2026-08-09", "label": "Singapore National Day"}]`)
    - Optional `leadDay` — which day of week gets the strongest lead posts (default Tuesday)
 
-2. **Fetch the moments** if working from SOMIN IDs:
-   ```bash
-   # Call SOMIN:moments-list via the MCP tool, save IDs to moments.json
-   ```
+2. **Fetch the moments** if working from SOMIN IDs: call `moments-list` on the SOMIN connector and save the moment IDs to `moments.json`.
 
 3. **Allocate the slots.** Lay out `weeks × cadence` dated slots from the start date on the chosen publish days. Give each pillar a contiguous block of weeks in proportion to its weight (for example 60/25/15), then rebalance to within ±1 post of each target. Cultural anchors win the slot on their date. Put the strongest insight statement of each week on the lead day. Fill every slot with a moment trigger from that pillar, using each trigger once. Do the arithmetic with code, not by hand, and save the result as `calendar.json`.
 

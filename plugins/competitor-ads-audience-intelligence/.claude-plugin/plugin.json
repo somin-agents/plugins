@@ -1,7 +1,7 @@
 {
   "name": "competitor-ads-audience-intelligence",
   "displayName": "SOMIN Competitor Ads & Audience Intelligence",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Competitor ads and audience intelligence on SOMIN data: strategy, tactical and calendar dashboards and brand briefing decks built from SOMIN insight chains, moments and propositions, with a creative concept (hook, caption, CTA and visual layout) on every post. Requires the SOMIN connector. With your approval, it can create, edit and delete content in your SOMIN workspace, including SOWISE pages and study artifacts, and upload your own posts.",
   "author": {
     "name": "SOMIN (Prof. Aleks Farseev)",
