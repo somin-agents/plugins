@@ -51,7 +51,7 @@ The `clickability` filter (High / Normal / Low predicted performance) applies to
 
 ## Creative upload and scoring
 
-`posts-upload` adds owned content to a workspace; nothing is published to a social network. Scores for uploaded creatives arrive on the post a little later (see the `creative-scoring` skill). Schematics are layouts, not creatives, so they are never uploaded or scored.
+`posts-upload` adds owned content to a workspace; nothing is posted to a social network. Scores for uploaded creatives arrive on the post a little later (see the `creative-scoring` skill). Schematics are layouts, not creatives, so they are never uploaded or scored.
 
 Score only finished creative images the user supplies, and only after the user agrees to upload them. Without them, use **pattern extraction**: read the High-versus-Low patterns of the existing ADS_LIBRARY corpus and grade concepts against them (a proxy, not a per-asset score). Never state or imply that a creative was scored unless it was uploaded and its score arrived.
 

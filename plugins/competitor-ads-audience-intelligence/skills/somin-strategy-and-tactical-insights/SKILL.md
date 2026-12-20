@@ -34,7 +34,7 @@ Everything is counted from real SOMIN posts and ads, and every number opens the 
 Group the options so each question holds 2–4:
 1. **Evidence layers**: competitor websites · creator panel · head-to-head rival tabs.
 2. **Strategy**: SOMIN audience layer (studies, characters, angles, stories; writes to the workspaces) · SOMIN products, propositions and moments (writes to the workspaces) · client lens sections.
-3. **Creative**: schematic concepts (always possible) · predicted scoring of the brand's own creative images when the user supplies them (uploads them to SOMIN as owned content; nothing is published).
+3. **Creative**: schematic concepts (always possible) · predicted scoring of the brand's own creative images when the user supplies them (uploads them to SOMIN as owned content; nothing is posted to social networks).
 4. **Deliverables**: briefing deck (`somin-brand-deck`) · captioned walkthrough video · methodology document.
 
 Ticking an option that writes to the user's SOMIN workspaces is the go-ahead for it. In the same call, ask as text questions only what is needed: the video's length and languages (when offered), brand facts the value proposition needs and the content does not show (item 8), and the brand or a market when neither the prompt nor the workspaces show it.

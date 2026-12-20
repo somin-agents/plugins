@@ -31,7 +31,7 @@ You need a SOMIN account with at least one workspace holding a brand and its com
 
 Every concept is Claude-written copy plus a **schematic** visual: the layout, the exact copy, a logo zone and the scene described in words, ready to hand to a designer or production team.
 
-If you have finished creative images of your own, they can optionally be uploaded to your SOMIN workspace for predicted clickability scoring (owned content only; nothing is published). Schematics are never scored.
+If you have finished creative images of your own, they can optionally be uploaded to your SOMIN workspace for predicted clickability scoring (owned content only; nothing is posted to social networks). Schematics are never scored.
 
 ## What it can do in your SOMIN account
 
